@@ -6,6 +6,7 @@ import asyncio
 from typing import Any
 
 from proxmox_sdk.sdk.resource import ProxmoxResource
+from proxmox_sdk.sdk.response import ResponseEnvelope
 
 
 class SyncProxmoxResource:
@@ -48,6 +49,28 @@ class SyncProxmoxResource:
     def get(self, *path_args: str, **params: Any) -> Any:
         """Blocking HTTP GET."""
         return self._loop.run_until_complete(self._resource.get(*path_args, **params))
+
+    def get_envelope(self, *path_args: str, **params: Any) -> ResponseEnvelope[Any]:
+        """Blocking HTTP GET returning data and response-level attributes."""
+        return self._loop.run_until_complete(self._resource.get_envelope(*path_args, **params))
+
+    def get_bounded(self, max_response_bytes: int, *path_args: str, **params: Any) -> Any:
+        """Blocking HTTP GET with a pre-materialization byte limit."""
+        return self._loop.run_until_complete(
+            self._resource.get_bounded(max_response_bytes, *path_args, **params)
+        )
+
+    def get_envelope_bounded(
+        self, max_response_bytes: int, *path_args: str, **params: Any
+    ) -> ResponseEnvelope[Any]:
+        """Blocking bounded GET returning data and response-level attributes."""
+        return self._loop.run_until_complete(
+            self._resource.get_envelope_bounded(
+                max_response_bytes,
+                *path_args,
+                **params,
+            )
+        )
 
     def post(self, *path_args: str, **data: Any) -> Any:
         """Blocking HTTP POST."""

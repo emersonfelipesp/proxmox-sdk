@@ -10,6 +10,7 @@ from proxmox_sdk.sdk.exceptions import (
     ResponseTooLargeError,
     UnsupportedResponseEncodingError,
 )
+from proxmox_sdk.sdk.response import ResponseEnvelope
 from proxmox_sdk.sdk.sync import SyncProxmoxSDK
 from proxmox_sdk.sdk.tools.files import Files
 from proxmox_sdk.sdk.tools.tasks import Tasks
@@ -17,6 +18,7 @@ from proxmox_sdk.sdk.tools.tasks import Tasks
 __all__ = [
     "ProxmoxSDK",
     "SyncProxmoxSDK",
+    "ResponseEnvelope",
     "ResourceException",
     "AuthenticationError",
     "BackendNotAvailableError",

@@ -25,6 +25,7 @@ from proxmox_sdk.sdk.exceptions import (
     UnsupportedResponseEncodingError,
 )
 from proxmox_sdk.sdk.resource import _filter_none
+from proxmox_sdk.sdk.response import ResponseEnvelope
 
 if TYPE_CHECKING:
     from proxmox_sdk.proxmox.config import ProxmoxConfig
@@ -210,6 +211,23 @@ class HttpsBackend(AbstractBackend):
         """Execute a request while refusing every HTTP 3xx, including 304."""
         return await self._request(method, path, params=params, data=data)
 
+    async def request_envelope(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: dict[str, Any] | None = None,
+        data: dict[str, Any] | None = None,
+    ) -> ResponseEnvelope[Any]:
+        """Execute a request while preserving response-level attributes."""
+        return await self._request(
+            method,
+            path,
+            params=params,
+            data=data,
+            preserve_envelope=True,
+        )
+
     async def request_bounded(
         self,
         method: str,
@@ -236,6 +254,33 @@ class HttpsBackend(AbstractBackend):
             max_response_bytes=max_response_bytes,
         )
 
+    async def request_bounded_envelope(
+        self,
+        method: str,
+        path: str,
+        *,
+        max_response_bytes: int,
+        params: dict[str, Any] | None = None,
+        data: dict[str, Any] | None = None,
+    ) -> ResponseEnvelope[Any]:
+        """Execute a bounded request while preserving response attributes."""
+        if (
+            not isinstance(max_response_bytes, int)
+            or isinstance(max_response_bytes, bool)
+            or max_response_bytes <= 0
+        ):
+            raise ValueError("max_response_bytes must be a positive integer")
+        if method.upper() != "GET" or (data and _has_file(data)):
+            raise ValueError("bounded responses support GET requests only")
+        return await self._request(
+            method,
+            path,
+            params=params,
+            data=data,
+            max_response_bytes=max_response_bytes,
+            preserve_envelope=True,
+        )
+
     async def _request(
         self,
         method: str,
@@ -244,6 +289,7 @@ class HttpsBackend(AbstractBackend):
         params: dict[str, Any] | None = None,
         data: dict[str, Any] | None = None,
         max_response_bytes: int | None = None,
+        preserve_envelope: bool = False,
     ) -> Any:
         """Execute an HTTPS request against the Proxmox API."""
         session = await self._ensure_session()
@@ -278,6 +324,7 @@ class HttpsBackend(AbstractBackend):
             clean_params,
             json_body,
             max_response_bytes,
+            preserve_envelope,
         )
 
     def _request_auth(
@@ -328,6 +375,7 @@ class HttpsBackend(AbstractBackend):
         params: dict[str, Any] | None,
         json_body: dict[str, Any] | None,
         max_response_bytes: int | None,
+        preserve_envelope: bool,
     ) -> Any:
         """Execute safe-method retries while retaining typed transport errors."""
         is_safe = method in ("GET", "HEAD")
@@ -353,6 +401,7 @@ class HttpsBackend(AbstractBackend):
                         method,
                         path,
                         max_response_bytes=max_response_bytes,
+                        preserve_envelope=preserve_envelope,
                     )
 
             except asyncio.TimeoutError as exc:
@@ -583,34 +632,46 @@ class HttpsBackend(AbstractBackend):
         path: str,
         *,
         max_response_bytes: int | None = None,
+        preserve_envelope: bool = False,
     ) -> Any:
         """Reject every 3xx before reading, then parse and unwrap the response."""
         if 300 <= resp.status < 400:
             raise ProxmoxRedirectError(resp.status, resp.headers.get("Location"))
 
-        if max_response_bytes is None:
-            try:
-                raw = await resp.json(content_type=None)
-            except Exception:
-                raw = {"data": await resp.text()}
-        else:
-            raw = await self._read_bounded_json(resp, max_response_bytes)
-
-        if resp.status >= 400:
-            errors = (
-                cast(dict[str, Any] | None, raw.get("errors")) if isinstance(raw, dict) else None
-            )
-            content = raw.get("data", "") if isinstance(raw, dict) else str(raw)
-            raise ResourceException(
-                status_code=resp.status,
-                status_message=resp.reason or "",
-                content=str(content),
-                errors=errors,
-            )
-
+        raw = await HttpsBackend._response_json(self, resp, max_response_bytes)
+        HttpsBackend._raise_for_status(resp, raw)
+        if preserve_envelope:
+            return ResponseEnvelope.from_raw(raw)
         if isinstance(raw, dict) and "data" in raw:
             return raw["data"]
         return raw
+
+    async def _response_json(
+        self,
+        resp: aiohttp.ClientResponse,
+        max_response_bytes: int | None,
+    ) -> Any:
+        """Parse an ordinary or bounded response body as JSON."""
+        if max_response_bytes is None:
+            try:
+                return await resp.json(content_type=None)
+            except Exception:
+                return {"data": await resp.text()}
+        return await HttpsBackend._read_bounded_json(self, resp, max_response_bytes)
+
+    @staticmethod
+    def _raise_for_status(resp: aiohttp.ClientResponse, raw: Any) -> None:
+        """Raise the established typed error for a failed HTTP response."""
+        if resp.status < 400:
+            return
+        errors = cast(dict[str, Any] | None, raw.get("errors")) if isinstance(raw, dict) else None
+        content = raw.get("data", "") if isinstance(raw, dict) else str(raw)
+        raise ResourceException(
+            status_code=resp.status,
+            status_message=resp.reason or "",
+            content=str(content),
+            errors=errors,
+        )
 
     async def _read_bounded_json(
         self, resp: aiohttp.ClientResponse, max_response_bytes: int

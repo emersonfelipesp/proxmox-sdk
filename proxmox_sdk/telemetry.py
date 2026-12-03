@@ -10,8 +10,13 @@ from collections.abc import Awaitable
 from typing import Any
 
 from proxmox_sdk import __version__
-from proxmox_sdk.sdk.backends.base import AbstractBackend, BoundedResponseBackend
+from proxmox_sdk.sdk.backends.base import (
+    AbstractBackend,
+    BoundedResponseBackend,
+    BoundedResponseEnvelopeBackend,
+)
 from proxmox_sdk.sdk.exceptions import BackendNotAvailableError
+from proxmox_sdk.sdk.response import ResponseEnvelope
 
 _TRUE_VALUES = frozenset({"1", "true", "yes", "on"})
 _TRACER: Any | None = None
@@ -211,6 +216,47 @@ class TracingBackend(AbstractBackend):
             method,
             path,
             self._inner.request_bounded(
+                method,
+                path,
+                max_response_bytes=max_response_bytes,
+                params=params,
+                data=data,
+            ),
+        )
+
+    async def request_envelope(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: dict[str, Any] | None = None,
+        data: dict[str, Any] | None = None,
+    ) -> ResponseEnvelope[Any]:
+        """Preserve tracing while forwarding an envelope request."""
+        return await self._trace_dispatch(
+            method,
+            path,
+            self._inner.request_envelope(method, path, params=params, data=data),
+        )
+
+    async def request_bounded_envelope(
+        self,
+        method: str,
+        path: str,
+        *,
+        max_response_bytes: int,
+        params: dict[str, Any] | None = None,
+        data: dict[str, Any] | None = None,
+    ) -> ResponseEnvelope[Any]:
+        """Trace and forward a bounded response-envelope request."""
+        if not isinstance(self._inner, BoundedResponseEnvelopeBackend):
+            raise BackendNotAvailableError(
+                "The selected backend does not support bounded response envelopes"
+            )
+        return await self._trace_dispatch(
+            method,
+            path,
+            self._inner.request_bounded_envelope(
                 method,
                 path,
                 max_response_bytes=max_response_bytes,

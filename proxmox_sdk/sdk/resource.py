@@ -8,6 +8,7 @@ from urllib.parse import quote, urlsplit, urlunsplit
 
 if TYPE_CHECKING:
     from proxmox_sdk.sdk.backends.base import AbstractBackend
+    from proxmox_sdk.sdk.response import ResponseEnvelope
 
 
 def _url_join(base: str, *args: str) -> str:
@@ -115,6 +116,15 @@ class ProxmoxResource:
             params=_filter_none(params) or None,
         )
 
+    async def get_envelope(self, *path_args: str, **params: Any) -> ResponseEnvelope[Any]:
+        """HTTP GET returning data and opt-in response-level attributes."""
+        resource = self._extend(*path_args)
+        return await resource._backend.request_envelope(
+            "GET",
+            resource._path,
+            params=_filter_none(params) or None,
+        )
+
     async def get_bounded(self, max_response_bytes: int, *path_args: str, **params: Any) -> Any:
         """HTTP GET with a byte limit enforced before response materialization."""
         from proxmox_sdk.sdk.backends.base import BoundedResponseBackend
@@ -132,6 +142,34 @@ class ProxmoxResource:
                 "The selected backend does not support bounded responses"
             )
         return await resource._backend.request_bounded(
+            "GET",
+            resource._path,
+            max_response_bytes=max_response_bytes,
+            params=_filter_none(params) or None,
+        )
+
+    async def get_envelope_bounded(
+        self,
+        max_response_bytes: int,
+        *path_args: str,
+        **params: Any,
+    ) -> ResponseEnvelope[Any]:
+        """HTTP GET preserving attributes with a pre-materialization byte limit."""
+        from proxmox_sdk.sdk.backends.base import BoundedResponseEnvelopeBackend
+        from proxmox_sdk.sdk.exceptions import BackendNotAvailableError
+
+        if (
+            not isinstance(max_response_bytes, int)
+            or isinstance(max_response_bytes, bool)
+            or max_response_bytes <= 0
+        ):
+            raise ValueError("max_response_bytes must be a positive integer")
+        resource = self._extend(*path_args)
+        if not isinstance(resource._backend, BoundedResponseEnvelopeBackend):
+            raise BackendNotAvailableError(
+                "The selected backend does not support bounded response envelopes"
+            )
+        return await resource._backend.request_bounded_envelope(
             "GET",
             resource._path,
             max_response_bytes=max_response_bytes,

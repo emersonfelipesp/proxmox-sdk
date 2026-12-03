@@ -5,6 +5,8 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Protocol, runtime_checkable
 
+from proxmox_sdk.sdk.response import ResponseEnvelope
+
 
 class AbstractBackend(ABC):
     """Abstract base class that all SDK backends must subclass.
@@ -43,6 +45,22 @@ class AbstractBackend(ABC):
     @abstractmethod
     async def close(self) -> None:
         """Release held resources (sessions, connections, threads)."""
+
+    async def request_envelope(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: dict[str, Any] | None = None,
+        data: dict[str, Any] | None = None,
+    ) -> ResponseEnvelope[Any]:
+        """Execute a request and return data with available response attributes.
+
+        Backends that cannot expose their transport envelope inherit this
+        compatibility implementation and return an empty attribute mapping.
+        """
+        result = await self.request(method, path, params=params, data=data)
+        return ResponseEnvelope(data=result, attributes={})
 
 
 @runtime_checkable
@@ -88,4 +106,26 @@ class BoundedResponseBackend(Protocol):
         ...
 
 
-__all__ = ["AbstractBackend", "BoundedResponseBackend", "TicketCapableBackend"]
+@runtime_checkable
+class BoundedResponseEnvelopeBackend(Protocol):
+    """Backend capability for bounded reads that preserve response attributes."""
+
+    async def request_bounded_envelope(
+        self,
+        method: str,
+        path: str,
+        *,
+        max_response_bytes: int,
+        params: dict[str, Any] | None = None,
+        data: dict[str, Any] | None = None,
+    ) -> ResponseEnvelope[Any]:
+        """Execute a bounded request and preserve its response envelope."""
+        ...
+
+
+__all__ = [
+    "AbstractBackend",
+    "BoundedResponseBackend",
+    "BoundedResponseEnvelopeBackend",
+    "TicketCapableBackend",
+]

@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 from proxmox_sdk.sdk.backends.base import AbstractBackend
 from proxmox_sdk.sdk.exceptions import ResourceException
+from proxmox_sdk.sdk.response import ResponseEnvelope
 
 if TYPE_CHECKING:
     from proxmox_sdk.sdk.services import ServiceConfig
@@ -71,6 +72,23 @@ class CommandBaseBackend(AbstractBackend):
         command = self._build_command(verb, cli_path, clean)
         response = await self._execute_command(command)
         return self._parse_response(response, method, path)
+
+    async def request_envelope(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: dict[str, Any] | None = None,
+        data: dict[str, Any] | None = None,
+    ) -> ResponseEnvelope[Any]:
+        """Build and execute a command while preserving response attributes."""
+        verb = _METHOD_TO_VERB.get(method.upper(), "get")
+        cli_path = self._strip_api_prefix(path)
+        combined = {**(params or {}), **(data or {})}
+        clean = {key: value for key, value in combined.items() if value is not None}
+        command = self._build_command(verb, cli_path, clean)
+        response = await self._execute_command(command)
+        return self._parse_response_envelope(response, method, path)
 
     async def close(self) -> None:
         """Nothing to close for CLI backends."""
@@ -151,6 +169,22 @@ class CommandBaseBackend(AbstractBackend):
         if isinstance(raw, dict) and "data" in raw:
             return raw["data"]
         return raw
+
+    def _parse_response_envelope(
+        self,
+        response: CliResponse,
+        method: str,
+        path: str,
+    ) -> ResponseEnvelope[Any]:
+        """Parse a CLI response without discarding top-level attributes."""
+        result = self._parse_response(response, method, path)
+        if not response.content.strip() or _UPID_RE.search(response.text):
+            return ResponseEnvelope(data=result, attributes={})
+        try:
+            raw = json.loads(response.text)
+        except json.JSONDecodeError:
+            return ResponseEnvelope(data=result, attributes={})
+        return ResponseEnvelope.from_raw(raw)
 
     def _detect_status_code(self, stderr: str, exit_code: int) -> int:
         """Extract HTTP status code from pvesh stderr output."""

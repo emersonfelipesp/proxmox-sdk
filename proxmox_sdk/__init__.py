@@ -15,6 +15,7 @@ __all__ = [
     # SDK
     "ProxmoxSDK",
     "SyncProxmoxSDK",
+    "ResponseEnvelope",
     "ResourceException",
     "AuthenticationError",
     "BackendNotAvailableError",
@@ -34,6 +35,7 @@ _LAZY_IMPORTS: dict[str, tuple[str, str]] = {
     "run": ("proxmox_sdk.mock_main", "run"),
     "ProxmoxSDK": ("proxmox_sdk.sdk.api", "ProxmoxSDK"),
     "SyncProxmoxSDK": ("proxmox_sdk.sdk.sync", "SyncProxmoxSDK"),
+    "ResponseEnvelope": ("proxmox_sdk.sdk.response", "ResponseEnvelope"),
     "ResourceException": ("proxmox_sdk.sdk.exceptions", "ResourceException"),
     "AuthenticationError": ("proxmox_sdk.sdk.exceptions", "AuthenticationError"),
     "BackendNotAvailableError": ("proxmox_sdk.sdk.exceptions", "BackendNotAvailableError"),

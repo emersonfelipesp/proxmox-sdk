@@ -143,6 +143,28 @@ await proxmox.nodes("pve1").qemu.create(vmid=100, name="vm")  # = .post()
 await proxmox.nodes("pve1").qemu(100).set(memory=8192)         # = .put()
 ```
 
+#### Response-level attributes
+
+Proxmox can attach metadata beside the normal top-level ``data`` field. The
+ordinary ``get()`` method intentionally keeps its established behavior and
+returns only ``data``. Use ``get_envelope()`` when an operation needs metadata
+such as the staged network configuration diff returned as ``changes``:
+
+```python
+response = await proxmox.nodes("pve1").network.get_envelope()
+interfaces = response.data
+pending_diff = response.attributes.get("changes")
+```
+
+HTTPS and CLI backends preserve response attributes. The mock backend and
+custom backends that expose only unwrapped data return an empty ``attributes``
+mapping. The synchronous resource exposes the same ``get_envelope()`` method.
+
+For endpoints whose response must be bounded before it is materialized, use
+``get_envelope_bounded(max_response_bytes)``. It applies the same HTTPS byte
+limit as ``get_bounded()`` while retaining response-level attributes. A backend
+without bounded-envelope support raises ``BackendNotAvailableError``.
+
 ### 3. Parameters & Data
 
 **Query parameters** (GET, DELETE):
