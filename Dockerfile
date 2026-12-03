@@ -88,7 +88,7 @@ FROM raw AS nginx
 USER root
 
 RUN apk add --no-cache \
-    nginx=1.30.8-r0 \
+    nginx=1.30.8-r1 \
     supervisor=4.3.0-r1 \
     ca-certificates=20261020-r0 \
     nss-tools=3.133-r0 \
@@ -127,7 +127,7 @@ USER root
 RUN apk add --no-cache \
     ca-certificates=20261020-r0 \
     nss-tools=3.133-r0 \
-    openssl=3.5.9-r1
+    openssl=3.5.10-r0
 
 COPY --from=builder /usr/local/bin/mkcert /usr/local/bin/mkcert
 COPY docker/entrypoint-granian.sh /usr/local/bin/docker-entrypoint-granian.sh
