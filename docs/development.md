@@ -6,7 +6,7 @@ This guide explains how to contribute to the Proxmox OpenAPI project, set up you
 
 ### Prerequisites
 
-- **Python 3.11+** (required)
+- **Python 3.13+** (required)
 - **uv** (recommended) or pip
 - **Git** for version control
 - **Make** (optional, for convenience commands)

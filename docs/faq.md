@@ -99,7 +99,7 @@ See the [Quick Start Guide](quickstart.md) for more details.
 
 ### What are the system requirements?
 
-- **Python:** 3.11 or later (required)
+- **Python:** 3.13 or later (required)
 - **Memory:** ~100MB (mock) or ~80MB (real)
 - **Disk:** ~50MB installed
 - **OS:** Linux, macOS, Windows (any platform with Python support)
@@ -423,7 +423,7 @@ Normal startup times:
 If startup is significantly slower:
 1. Check disk I/O performance
 2. Ensure you're not in debug mode with hot-reload (use `--reload` only for development)
-3. Verify Python version (3.11+ recommended for best performance)
+3. Verify Python version (3.13+ is required)
 4. Verify generated metadata exists for the selected schema version:
    `proxmox_sdk/generated/proxmox/<version>/route_metadata.json`
 

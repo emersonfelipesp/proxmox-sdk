@@ -42,31 +42,30 @@ jobs:
           git checkout --detach "$SOURCE_SHA"
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
-      - name: Acquire the pinned setup-uv action privately
+      - name: Bootstrap pinned uv and CPython 3.13.14
         env:
-          SETUP_UV_SHA: 11f9893b081a58869d3b5fccaea48c9e9e46f990
-          GIT_TERMINAL_PROMPT: "0"
-          GIT_ASKPASS: /bin/false
+          UV_ARCHIVE_SHA256: e490a6464492183c5d4534a5527fb4440f7f2bb2f228162ad7e4afe076dc0224
+          UV_VERSION: 0.11.28
         run: |
           set -euo pipefail
-          cd "${GITHUB_WORKSPACE:?}"
-          action_dir=.tmp/setup-uv
-          test ! -e "$action_dir"
-          mkdir -p "$action_dir"
-          git -C "$action_dir" init .
-          git -C "$action_dir" remote add origin https://github.com/astral-sh/setup-uv.git
-          git -C "$action_dir" -c credential.helper= -c http.extraHeader= fetch \
-            --depth=1 --no-tags --no-recurse-submodules origin "$SETUP_UV_SHA"
-          test "$(git -C "$action_dir" rev-parse --verify "FETCH_HEAD^{commit}")" = "$SETUP_UV_SHA"
-          git -C "$action_dir" checkout --detach "$SETUP_UV_SHA"
-
-      - name: Set up locked Python tooling
-        uses: ./.tmp/setup-uv
-        with:
-          version: "0.11.28"
-          enable-cache: true
-          python-version: "3.12.13"
-          no-project: false
+          tool_dir="$(mktemp -d "${RUNNER_TEMP:?}/proxmox-uv.XXXXXX")"
+          curl --fail --show-error --silent --location \
+            --output "$tool_dir/uv.tar.gz" \
+            "https://releases.astral.sh/github/uv/releases/download/${UV_VERSION}/uv-x86_64-unknown-linux-gnu.tar.gz"
+          printf '%s  %s\n' "$UV_ARCHIVE_SHA256" "$tool_dir/uv.tar.gz" \
+            | sha256sum --check --strict -
+          tar --no-same-owner -xzf "$tool_dir/uv.tar.gz" \
+            -C "$tool_dir" --strip-components=1 uv-x86_64-unknown-linux-gnu/uv
+          uv_version_output="$("$tool_dir/uv" --version)"
+          case "$uv_version_output" in
+            "uv 0.11.28"|"uv 0.11.28 "*) ;;
+            *) printf 'Unexpected uv version: %s\n' "$uv_version_output" >&2; exit 1 ;;
+          esac
+          UV_PYTHON_DOWNLOADS=automatic "$tool_dir/uv" python install 3.13.14
+          printf '%s\n' "$tool_dir" >> "$GITHUB_PATH"
+          printf 'UV_PYTHON=%s\nUV_PYTHON_DOWNLOADS=never\n' 3.13.14 >> "$GITHUB_ENV"
+          UV_PYTHON_DOWNLOADS=never "$tool_dir/uv" run --no-project --python 3.13.14 \
+            python -I -c 'import platform, sys; assert sys.version_info[:3] == (3, 13, 14); assert platform.python_implementation() == "CPython"'
 
       - name: Sync locked development dependencies
         run: |
@@ -130,31 +129,30 @@ jobs:
           git checkout --detach "$SOURCE_SHA"
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
-      - name: Acquire the pinned setup-uv action privately
+      - name: Bootstrap pinned uv and CPython 3.13.14
         env:
-          SETUP_UV_SHA: 11f9893b081a58869d3b5fccaea48c9e9e46f990
-          GIT_TERMINAL_PROMPT: "0"
-          GIT_ASKPASS: /bin/false
+          UV_ARCHIVE_SHA256: e490a6464492183c5d4534a5527fb4440f7f2bb2f228162ad7e4afe076dc0224
+          UV_VERSION: 0.11.28
         run: |
           set -euo pipefail
-          cd "${GITHUB_WORKSPACE:?}"
-          action_dir=.tmp/setup-uv
-          test ! -e "$action_dir"
-          mkdir -p "$action_dir"
-          git -C "$action_dir" init .
-          git -C "$action_dir" remote add origin https://github.com/astral-sh/setup-uv.git
-          git -C "$action_dir" -c credential.helper= -c http.extraHeader= fetch \
-            --depth=1 --no-tags --no-recurse-submodules origin "$SETUP_UV_SHA"
-          test "$(git -C "$action_dir" rev-parse --verify "FETCH_HEAD^{commit}")" = "$SETUP_UV_SHA"
-          git -C "$action_dir" checkout --detach "$SETUP_UV_SHA"
-
-      - name: Set up locked Python tooling
-        uses: ./.tmp/setup-uv
-        with:
-          version: "0.11.28"
-          enable-cache: true
-          python-version: "3.12.13"
-          no-project: false
+          tool_dir="$(mktemp -d "${RUNNER_TEMP:?}/proxmox-uv.XXXXXX")"
+          curl --fail --show-error --silent --location \
+            --output "$tool_dir/uv.tar.gz" \
+            "https://releases.astral.sh/github/uv/releases/download/${UV_VERSION}/uv-x86_64-unknown-linux-gnu.tar.gz"
+          printf '%s  %s\n' "$UV_ARCHIVE_SHA256" "$tool_dir/uv.tar.gz" \
+            | sha256sum --check --strict -
+          tar --no-same-owner -xzf "$tool_dir/uv.tar.gz" \
+            -C "$tool_dir" --strip-components=1 uv-x86_64-unknown-linux-gnu/uv
+          uv_version_output="$("$tool_dir/uv" --version)"
+          case "$uv_version_output" in
+            "uv 0.11.28"|"uv 0.11.28 "*) ;;
+            *) printf 'Unexpected uv version: %s\n' "$uv_version_output" >&2; exit 1 ;;
+          esac
+          UV_PYTHON_DOWNLOADS=automatic "$tool_dir/uv" python install 3.13.14
+          printf '%s\n' "$tool_dir" >> "$GITHUB_PATH"
+          printf 'UV_PYTHON=%s\nUV_PYTHON_DOWNLOADS=never\n' 3.13.14 >> "$GITHUB_ENV"
+          UV_PYTHON_DOWNLOADS=never "$tool_dir/uv" run --no-project --python 3.13.14 \
+            python -I -c 'import platform, sys; assert sys.version_info[:3] == (3, 13, 14); assert platform.python_implementation() == "CPython"'
 
       - name: Sync locked test dependencies
         run: |
@@ -208,31 +206,30 @@ jobs:
           git checkout --detach "$SOURCE_SHA"
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
-      - name: Acquire the pinned setup-uv action privately
+      - name: Bootstrap pinned uv and CPython 3.13.14
         env:
-          SETUP_UV_SHA: 11f9893b081a58869d3b5fccaea48c9e9e46f990
-          GIT_TERMINAL_PROMPT: "0"
-          GIT_ASKPASS: /bin/false
+          UV_ARCHIVE_SHA256: e490a6464492183c5d4534a5527fb4440f7f2bb2f228162ad7e4afe076dc0224
+          UV_VERSION: 0.11.28
         run: |
           set -euo pipefail
-          cd "${GITHUB_WORKSPACE:?}"
-          action_dir=.tmp/setup-uv
-          test ! -e "$action_dir"
-          mkdir -p "$action_dir"
-          git -C "$action_dir" init .
-          git -C "$action_dir" remote add origin https://github.com/astral-sh/setup-uv.git
-          git -C "$action_dir" -c credential.helper= -c http.extraHeader= fetch \
-            --depth=1 --no-tags --no-recurse-submodules origin "$SETUP_UV_SHA"
-          test "$(git -C "$action_dir" rev-parse --verify "FETCH_HEAD^{commit}")" = "$SETUP_UV_SHA"
-          git -C "$action_dir" checkout --detach "$SETUP_UV_SHA"
-
-      - name: Set up locked Python tooling
-        uses: ./.tmp/setup-uv
-        with:
-          version: "0.11.28"
-          enable-cache: true
-          python-version: "3.12.13"
-          no-project: false
+          tool_dir="$(mktemp -d "${RUNNER_TEMP:?}/proxmox-uv.XXXXXX")"
+          curl --fail --show-error --silent --location \
+            --output "$tool_dir/uv.tar.gz" \
+            "https://releases.astral.sh/github/uv/releases/download/${UV_VERSION}/uv-x86_64-unknown-linux-gnu.tar.gz"
+          printf '%s  %s\n' "$UV_ARCHIVE_SHA256" "$tool_dir/uv.tar.gz" \
+            | sha256sum --check --strict -
+          tar --no-same-owner -xzf "$tool_dir/uv.tar.gz" \
+            -C "$tool_dir" --strip-components=1 uv-x86_64-unknown-linux-gnu/uv
+          uv_version_output="$("$tool_dir/uv" --version)"
+          case "$uv_version_output" in
+            "uv 0.11.28"|"uv 0.11.28 "*) ;;
+            *) printf 'Unexpected uv version: %s\n' "$uv_version_output" >&2; exit 1 ;;
+          esac
+          UV_PYTHON_DOWNLOADS=automatic "$tool_dir/uv" python install 3.13.14
+          printf '%s\n' "$tool_dir" >> "$GITHUB_PATH"
+          printf 'UV_PYTHON=%s\nUV_PYTHON_DOWNLOADS=never\n' 3.13.14 >> "$GITHUB_ENV"
+          UV_PYTHON_DOWNLOADS=never "$tool_dir/uv" run --no-project --python 3.13.14 \
+            python -I -c 'import platform, sys; assert sys.version_info[:3] == (3, 13, 14); assert platform.python_implementation() == "CPython"'
 
       - name: Sync locked test dependencies
         run: |
@@ -297,31 +294,30 @@ jobs:
           git checkout --detach "$SOURCE_SHA"
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
-      - name: Acquire the pinned setup-uv action privately
+      - name: Bootstrap pinned uv and CPython 3.13.14
         env:
-          SETUP_UV_SHA: 11f9893b081a58869d3b5fccaea48c9e9e46f990
-          GIT_TERMINAL_PROMPT: "0"
-          GIT_ASKPASS: /bin/false
+          UV_ARCHIVE_SHA256: e490a6464492183c5d4534a5527fb4440f7f2bb2f228162ad7e4afe076dc0224
+          UV_VERSION: 0.11.28
         run: |
           set -euo pipefail
-          cd "${GITHUB_WORKSPACE:?}"
-          action_dir=.tmp/setup-uv
-          test ! -e "$action_dir"
-          mkdir -p "$action_dir"
-          git -C "$action_dir" init .
-          git -C "$action_dir" remote add origin https://github.com/astral-sh/setup-uv.git
-          git -C "$action_dir" -c credential.helper= -c http.extraHeader= fetch \
-            --depth=1 --no-tags --no-recurse-submodules origin "$SETUP_UV_SHA"
-          test "$(git -C "$action_dir" rev-parse --verify "FETCH_HEAD^{commit}")" = "$SETUP_UV_SHA"
-          git -C "$action_dir" checkout --detach "$SETUP_UV_SHA"
-
-      - name: Set up locked Python tooling
-        uses: ./.tmp/setup-uv
-        with:
-          version: "0.11.28"
-          enable-cache: true
-          python-version: "3.12.13"
-          no-project: false
+          tool_dir="$(mktemp -d "${RUNNER_TEMP:?}/proxmox-uv.XXXXXX")"
+          curl --fail --show-error --silent --location \
+            --output "$tool_dir/uv.tar.gz" \
+            "https://releases.astral.sh/github/uv/releases/download/${UV_VERSION}/uv-x86_64-unknown-linux-gnu.tar.gz"
+          printf '%s  %s\n' "$UV_ARCHIVE_SHA256" "$tool_dir/uv.tar.gz" \
+            | sha256sum --check --strict -
+          tar --no-same-owner -xzf "$tool_dir/uv.tar.gz" \
+            -C "$tool_dir" --strip-components=1 uv-x86_64-unknown-linux-gnu/uv
+          uv_version_output="$("$tool_dir/uv" --version)"
+          case "$uv_version_output" in
+            "uv 0.11.28"|"uv 0.11.28 "*) ;;
+            *) printf 'Unexpected uv version: %s\n' "$uv_version_output" >&2; exit 1 ;;
+          esac
+          UV_PYTHON_DOWNLOADS=automatic "$tool_dir/uv" python install 3.13.14
+          printf '%s\n' "$tool_dir" >> "$GITHUB_PATH"
+          printf 'UV_PYTHON=%s\nUV_PYTHON_DOWNLOADS=never\n' 3.13.14 >> "$GITHUB_ENV"
+          UV_PYTHON_DOWNLOADS=never "$tool_dir/uv" run --no-project --python 3.13.14 \
+            python -I -c 'import platform, sys; assert sys.version_info[:3] == (3, 13, 14); assert platform.python_implementation() == "CPython"'
 
       - name: Sync locked docs and build dependencies
         run: |

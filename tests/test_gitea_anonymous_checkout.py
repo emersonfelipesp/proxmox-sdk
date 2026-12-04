@@ -12,8 +12,11 @@ import yaml
 
 WORKFLOW = Path(__file__).resolve().parents[1] / ".gitea/workflows/ci.yml"
 SOURCE_URL = "https://git.nmulti.cloud/emersonfelipesp/proxmox-sdk.git"
-SETUP_UV_URL = "https://github.com/astral-sh/setup-uv.git"
-SETUP_UV_SHA = "11f9893b081a58869d3b5fccaea48c9e9e46f990"
+UV_ARCHIVE_URL = (
+    "https://releases.astral.sh/github/uv/releases/download/"
+    "${UV_VERSION}/uv-x86_64-unknown-linux-gnu.tar.gz"
+)
+UV_ARCHIVE_SHA256 = "e490a6464492183c5d4534a5527fb4440f7f2bb2f228162ad7e4afe076dc0224"
 JOBS = ("static", "syntax", "schema-tests", "docs-package")
 
 
@@ -180,91 +183,30 @@ def test_preexisting_repository_is_preserved_and_refused(
     assert not (workspace / "payload.txt").exists()
 
 
-def _setup_acquisition(job: str = "static") -> dict[str, Any]:
+def _bootstrap(job: str = "static") -> dict[str, Any]:
     workflow = yaml.load(WORKFLOW.read_text(), Loader=yaml.BaseLoader)
     return workflow["jobs"][job]["steps"][1]
 
 
-def _run_setup_acquisition(
-    workspace: Path, source: Path, sha: str, job: str = "static"
-) -> subprocess.CompletedProcess[str]:
-    environment = {
-        **os.environ,
-        "GITHUB_WORKSPACE": str(workspace),
-        "SETUP_UV_SHA": sha,
-        "GIT_TERMINAL_PROMPT": "0",
-        "GIT_ASKPASS": "/bin/false",
-        "GIT_CONFIG_COUNT": "1",
-        "GIT_CONFIG_KEY_0": f"url.{source.as_uri()}.insteadOf",
-        "GIT_CONFIG_VALUE_0": SETUP_UV_URL,
+@pytest.mark.parametrize("job", JOBS)
+def test_bootstrap_pins_uv_and_installs_exact_cpython(job: str) -> None:
+    bootstrap = _bootstrap(job)
+    script = bootstrap["run"]
+    assert bootstrap["name"] == "Bootstrap pinned uv and CPython 3.13.14"
+    assert bootstrap["env"] == {
+        "UV_ARCHIVE_SHA256": UV_ARCHIVE_SHA256,
+        "UV_VERSION": "0.11.28",
     }
-    return subprocess.run(
-        ["bash", "-c", _setup_acquisition(job)["run"]],
-        cwd=workspace,
-        env=environment,
-        capture_output=True,
-        text=True,
-        check=False,
-        timeout=10,
+    assert {"if", "continue-on-error", "uses"}.isdisjoint(bootstrap)
+    expected_fragments = (
+        UV_ARCHIVE_URL,
+        "sha256sum --check --strict -",
+        '"uv 0.11.28"|"uv 0.11.28 "*)',
+        'UV_PYTHON_DOWNLOADS=automatic "$tool_dir/uv" python install 3.13.14',
+        "sys.version_info[:3] == (3, 13, 14)",
+        'platform.python_implementation() == "CPython"',
+        "UV_PYTHON_DOWNLOADS=never",
     )
-
-
-@pytest.mark.parametrize("job", JOBS)
-def test_local_action_preserves_the_reviewed_pin_and_every_original_input(job: str) -> None:
-    workflow = yaml.load(WORKFLOW.read_text(), Loader=yaml.BaseLoader)
-    acquisition, setup = workflow["jobs"][job]["steps"][1:3]
-    assert acquisition["name"] == "Acquire the pinned setup-uv action privately"
-    assert acquisition["env"]["SETUP_UV_SHA"] == SETUP_UV_SHA
-    assert {"if", "continue-on-error"}.isdisjoint(acquisition)
-    assert f"remote add origin {SETUP_UV_URL}" in acquisition["run"]
-    assert setup["uses"] == "./.tmp/setup-uv"
-    assert setup["with"] == {
-        "version": "0.11.28",
-        "enable-cache": "true",
-        "python-version": "3.12.13",
-        "no-project": "false",
-    }
-
-
-@pytest.mark.parametrize("job", JOBS)
-def test_action_acquisition_is_pinned_detached_and_ignored_by_the_source_repository(
-    tmp_path: Path, source_repository: tuple[Path, str, str], job: str
-) -> None:
-    source, _parent, head = source_repository
-    workspace = tmp_path / "workspace"
-    assert _run_checkout(workspace, source, head).returncode == 0
-    result = _run_setup_acquisition(workspace, source, head, job)
-    assert result.returncode == 0, result.stderr
-    action = workspace / ".tmp/setup-uv"
-    assert _git(action, "rev-parse", "HEAD") == head
-    assert (action / ".git/HEAD").read_text().strip() == head
-    assert _git(workspace, "status", "--porcelain") == ""
-    assert _git(workspace, "check-ignore", ".tmp/setup-uv/payload.txt")
-
-
-def test_unavailable_action_pin_fails_without_a_fallback(
-    tmp_path: Path, source_repository: tuple[Path, str, str]
-) -> None:
-    source, _parent, head = source_repository
-    workspace = tmp_path / "workspace"
-    assert _run_checkout(workspace, source, head).returncode == 0
-    result = _run_setup_acquisition(workspace, source, "0" * 40)
-    assert result.returncode != 0
-    assert not (workspace / ".tmp/setup-uv/payload.txt").exists()
-    assert not (workspace / ".tmp/setup-uv/action.yml").exists()
-
-
-def test_existing_action_directory_is_preserved_and_refused(
-    tmp_path: Path, source_repository: tuple[Path, str, str]
-) -> None:
-    source, _parent, head = source_repository
-    workspace = tmp_path / "workspace"
-    assert _run_checkout(workspace, source, head).returncode == 0
-    action = workspace / ".tmp/setup-uv"
-    action.mkdir(parents=True)
-    marker = action / "caller-owned.txt"
-    marker.write_text("preserve")
-    result = _run_setup_acquisition(workspace, source, head)
-    assert result.returncode != 0
-    assert marker.read_text() == "preserve"
-    assert not (action / ".git").exists()
+    for fragment in expected_fragments:
+        assert fragment in script
+    assert "/python/cpython-" not in script

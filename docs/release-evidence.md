@@ -113,8 +113,8 @@ packages on a runner.
    manifest. Do not promote a tag whose package record, repository association,
    filenames, sizes, or SHA256 values differ from the sealed evidence.
 6. Promote the RC tag to GitHub. The `v*rc*` trigger publishes the same pair to
-   TestPyPI and validates the bytes served by TestPyPI across Python 3.11, 3.12,
-   and 3.13 and all supported schema fixtures. Iterate with `rcN` until clean.
+   TestPyPI and validates the bytes served by TestPyPI on Python 3.13 and all
+   supported schema fixtures. Iterate with `rcN` until clean.
 7. Create the final protected tag on Gitea and require its final package record
    to pass the same byte-level verification.
 8. Copy `.github/RELEASE_EVIDENCE_TEMPLATE.md` into the public GitHub Release

@@ -21,7 +21,7 @@ name = "proxmox-sdk"
 version = "0.0.16.post3"
 description = "pvesh-like CLI for Proxmox API with multi-backend support, performance profiling, and advanced configuration management"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = [
     "fastapi[standard]==0.143.0",
     "pydantic>=2.13.3,<2.14.0",
@@ -143,7 +143,7 @@ constraint-dependencies = [
 ]
 
 [tool.ruff]
-target-version = "py311"
+target-version = "py313"
 line-length = 100
 extend-exclude = [
     "generated/**",
@@ -185,7 +185,7 @@ exclude = [
     "proxmox_sdk/generated/**",
     "tests/**",
 ]
-pythonVersion = "3.11"
+pythonVersion = "3.13"
 typeCheckingMode = "basic"
 venvPath = "."
 venv = ".venv"

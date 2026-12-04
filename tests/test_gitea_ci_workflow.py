@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW_PATH = ROOT / ".gitea" / "workflows" / "ci.yml"
 FULL_SHA_ACTION = re.compile(r"^[^\s@]+@[0-9a-f]{40}$")
 GITEA_UPLOAD_ARTIFACT = "actions/upload-artifact@a8a3f3ad30e3422c9c7b888a15615d19a852ae32"
-GITEA_SETUP_UV = "./.tmp/setup-uv"
 
 
 def _workflow() -> dict[str, Any]:
@@ -59,22 +58,29 @@ def test_third_party_actions_are_pinned_to_reviewed_commits() -> None:
     for job_name, job in _workflow()["jobs"].items():
         for step in job["steps"]:
             action = step.get("uses")
-            if action is not None and action != GITEA_SETUP_UV:
+            if action is not None:
                 assert FULL_SHA_ACTION.fullmatch(action), f"{job_name}: {action}"
 
 
-def test_setup_uv_uses_gitea_compatible_boolean_inputs() -> None:
-    setup_steps = [
+def test_every_job_bootstraps_the_pinned_python_toolchain() -> None:
+    bootstrap_steps = [
         step
         for job in _workflow()["jobs"].values()
         for step in job["steps"]
-        if step.get("name") == "Set up locked Python tooling"
+        if step.get("name") == "Bootstrap pinned uv and CPython 3.13.14"
     ]
 
-    assert len(setup_steps) == 4
-    for step in setup_steps:
-        assert step["uses"] == GITEA_SETUP_UV
-        assert step["with"]["no-project"] == "false"
+    assert len(bootstrap_steps) == 4
+    for step in bootstrap_steps:
+        assert step["env"] == {
+            "UV_ARCHIVE_SHA256": (
+                "e490a6464492183c5d4534a5527fb4440f7f2bb2f228162ad7e4afe076dc0224"
+            ),
+            "UV_VERSION": "0.11.28",
+        }
+        assert "uses" not in step
+        assert "python install 3.13.14" in step["run"]
+        assert "UV_PYTHON_DOWNLOADS=never" in step["run"]
 
 
 def test_static_and_syntax_jobs_preserve_github_ci_policy() -> None:

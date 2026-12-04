@@ -55,6 +55,8 @@ so editable imports cannot hide missing package data.
 
 ## Installation
 
+Python 3.13 or newer is required.
+
 ```bash
 pip install proxmox-sdk
 

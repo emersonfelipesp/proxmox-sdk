@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,20 @@ ROOT = Path(__file__).resolve().parents[1]
 GITHUB_WORKFLOWS = ROOT / ".github" / "workflows"
 GITEA_WORKFLOWS = ROOT / ".gitea" / "workflows"
 FULL_SHA_ACTION = re.compile(r"^[^\s@]+@[0-9a-f]{40}$")
+
+
+def test_python_support_floor_is_consistent() -> None:
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert project["project"]["requires-python"] == ">=3.13"
+    assert project["tool"]["ruff"]["target-version"] == "py313"
+    assert project["tool"]["pyright"]["pythonVersion"] == "3.13"
+
+    workflow_text = "\n".join(
+        path.read_text(encoding="utf-8")
+        for path in [*GITHUB_WORKFLOWS.glob("*.yml"), *GITEA_WORKFLOWS.glob("*.yml")]
+    )
+    assert not re.search(r'python-version:\s*["\[]?3\.(?:10|11|12)(?:[.\]",]|$)', workflow_text)
+    assert 'python-version: "3.13.14"' in workflow_text
 
 
 def _workflow(path: Path) -> dict[str, Any]:
