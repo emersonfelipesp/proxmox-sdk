@@ -4,6 +4,12 @@ on:
   workflow_run:
     workflows: ["Release proxmox-sdk"]
     types: [completed]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing final release tag to verify
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -17,18 +23,68 @@ env:
 jobs:
   release-context:
     name: resolve trusted final release
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'release'
+    if: >-
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'release') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
       is_final: ${{ steps.release.outputs.is_final }}
-      source_sha: ${{ github.event.workflow_run.head_sha }}
+      source_sha: ${{ steps.release.outputs.source_sha }}
       version: ${{ steps.version.outputs.version }}
     steps:
+      - name: Resolve trusted source without caller-supplied SHA
+        id: source
+        env:
+          AUTOMATIC_SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          case "$EVENT_NAME" in
+            workflow_run)
+              source_sha="$AUTOMATIC_SOURCE_SHA"
+              ;;
+            workflow_dispatch)
+              test "$GITHUB_REF" = 'refs/heads/main'
+              if [[ ! "$RELEASE_TAG" =~ ^v[0-9][0-9A-Za-z._-]{0,127}$ ]]; then
+                echo "Unsafe release tag: $RELEASE_TAG" >&2
+                exit 1
+              fi
+              payload="$(timeout 30s gh api "repos/$REPOSITORY/releases/tags/$RELEASE_TAG")"
+              release_state="$(printf '%s' "$payload" | jq -er '
+                if ((.draft | type) == "boolean" and
+                    (.prerelease | type) == "boolean")
+                then "\(.draft):\(.prerelease)"
+                else error("release state fields must be booleans")
+                end
+              ')"
+              tag_name="$(printf '%s' "$payload" | jq -er '.tag_name')"
+              target_sha="$(printf '%s' "$payload" | jq -er '.target_commitish')"
+              source_sha="$(timeout 30s gh api "repos/$REPOSITORY/commits/$RELEASE_TAG" --jq '.sha')"
+              test "$release_state" = 'false:false'
+              test "$tag_name" = "$RELEASE_TAG"
+              test "$target_sha" = "$source_sha"
+              ;;
+            *)
+              echo "Unsupported event: $EVENT_NAME" >&2
+              exit 1
+              ;;
+          esac
+          if [[ ! "$source_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Unsafe release source SHA: $source_sha" >&2
+            exit 1
+          fi
+          echo "source_sha=$source_sha" >> "$GITHUB_OUTPUT"
+
       - name: Checkout released source
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ steps.source.outputs.source_sha }}
 
       - name: Read and validate package version
         id: version
@@ -52,21 +108,31 @@ jobs:
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: v${{ steps.version.outputs.version }}
+          RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
           REPOSITORY: ${{ github.repository }}
-          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          SOURCE_SHA: ${{ steps.source.outputs.source_sha }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
-          payload="$(timeout 30s gh api "repos/$REPOSITORY/releases/tags/$RELEASE_TAG")"
-          prerelease="$(printf '%s' "$payload" | jq -er '.prerelease')"
-          target_sha="$(timeout 30s gh api "repos/$REPOSITORY/commits/$RELEASE_TAG" --jq '.sha')"
-          case "$prerelease" in true|false) ;; *) exit 1 ;; esac
+          release_tag="${RELEASE_TAG_INPUT:-v${VERSION}}"
+          test "$release_tag" = "v${VERSION}"
+          payload="$(timeout 30s gh api "repos/$REPOSITORY/releases/tags/$release_tag")"
+          release_state="$(printf '%s' "$payload" | jq -er '
+            if ((.draft | type) == "boolean" and
+                (.prerelease | type) == "boolean")
+            then "\(.draft):\(.prerelease)"
+            else error("release state fields must be booleans")
+            end
+          ')"
+          tag_name="$(printf '%s' "$payload" | jq -er '.tag_name')"
+          target_sha="$(printf '%s' "$payload" | jq -er '.target_commitish')"
+          tag_sha="$(timeout 30s gh api "repos/$REPOSITORY/commits/$release_tag" --jq '.sha')"
+          test "$release_state" = 'false:false'
+          test "$tag_name" = "$release_tag"
           test "$target_sha" = "$SOURCE_SHA"
-          if [ "$prerelease" = false ]; then
-            echo 'is_final=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'is_final=false' >> "$GITHUB_OUTPUT"
-          fi
+          test "$tag_sha" = "$SOURCE_SHA"
+          echo 'is_final=true' >> "$GITHUB_OUTPUT"
+          echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
 
   verify-image:
     name: ${{ matrix.identity }} / ${{ matrix.arch }}

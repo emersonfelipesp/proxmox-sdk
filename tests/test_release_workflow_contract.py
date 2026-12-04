@@ -47,6 +47,52 @@ def test_release_triggers_and_manual_modes_are_fail_closed() -> None:
     assert "Reusable publishers must build the exact triggering event SHA" in context_text
 
 
+def test_final_release_docker_verifier_dispatch_is_fail_closed() -> None:
+    workflow = _github("release-docker-verify.yml")
+    inputs = workflow["on"]["workflow_dispatch"]["inputs"]
+    job = workflow["jobs"]["release-context"]
+
+    assert set(inputs) == {"release_tag"}
+    assert inputs["release_tag"]["required"] == "true"
+    assert "github.ref == 'refs/heads/main'" in job["if"]
+    assert job["outputs"]["source_sha"] == "${{ steps.release.outputs.source_sha }}"
+
+
+def test_final_release_docker_verifier_binds_existing_release_identity() -> None:
+    job = _github("release-docker-verify.yml")["jobs"]["release-context"]
+    _source_index, source = _step(
+        job["steps"], "Resolve trusted source without caller-supplied SHA"
+    )
+    _checkout_index, checkout = _step(job["steps"], "Checkout released source")
+    _release_index, release = _step(job["steps"], "Confirm final GitHub Release context")
+
+    assert checkout["with"]["ref"] == "${{ steps.source.outputs.source_sha }}"
+    assert "repos/$REPOSITORY/commits/$RELEASE_TAG" in source["run"]
+    assert 'test "$target_sha" = "$source_sha"' in source["run"]
+    assert '(.draft | type) == "boolean"' in source["run"]
+    assert '(.prerelease | type) == "boolean"' in source["run"]
+    assert "test \"$release_state\" = 'false:false'" in source["run"]
+    assert 'test "$release_tag" = "v${VERSION}"' in release["run"]
+    assert 'test "$target_sha" = "$SOURCE_SHA"' in release["run"]
+    assert 'test "$tag_sha" = "$SOURCE_SHA"' in release["run"]
+
+
+def test_final_release_docker_verifier_is_read_only() -> None:
+    text = (GITHUB_WORKFLOWS / "release-docker-verify.yml").read_text(encoding="utf-8")
+
+    assert "jq -er '.prerelease'" not in text
+    for forbidden in (
+        "docker login",
+        "docker push",
+        "docker buildx imagetools create",
+        "gh release create",
+        "twine upload",
+        "pypa/gh-action-pypi-publish",
+        "packages: write",
+    ):
+        assert forbidden not in text
+
+
 def test_credentialed_jobs_are_protected_and_artifact_only() -> None:
     jobs: list[tuple[dict[str, Any], str, str]] = [
         (_github("publish-testpypi.yml"), "publish-testpypi", "testpypi"),
