@@ -192,7 +192,7 @@ def _bootstrap(job: str = "static") -> dict[str, Any]:
 def test_bootstrap_pins_uv_and_installs_exact_cpython(job: str) -> None:
     bootstrap = _bootstrap(job)
     script = bootstrap["run"]
-    assert bootstrap["name"] == "Bootstrap pinned uv and CPython 3.13.14"
+    assert bootstrap["name"] == "Bootstrap pinned uv and CPython 3.14.7"
     assert bootstrap["env"] == {
         "UV_ARCHIVE_SHA256": UV_ARCHIVE_SHA256,
         "UV_VERSION": "0.11.28",
@@ -202,8 +202,8 @@ def test_bootstrap_pins_uv_and_installs_exact_cpython(job: str) -> None:
         UV_ARCHIVE_URL,
         "sha256sum --check --strict -",
         '"uv 0.11.28"|"uv 0.11.28 "*)',
-        'UV_PYTHON_DOWNLOADS=automatic "$tool_dir/uv" python install 3.13.14',
-        "sys.version_info[:3] == (3, 13, 14)",
+        'UV_PYTHON_DOWNLOADS=manual "$tool_dir/uv" python install --no-bin --python-downloads-json-url "$manifest" 3.14.7',
+        "sys.version_info[:3] == (3, 14, 7)",
         'platform.python_implementation() == "CPython"',
         "UV_PYTHON_DOWNLOADS=never",
     )

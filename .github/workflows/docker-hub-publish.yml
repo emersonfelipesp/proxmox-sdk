@@ -182,10 +182,10 @@ jobs:
         with:
           ref: ${{ needs.resolve-publish-source.outputs.sha }}
 
-      - name: Set up Python 3.13.14
+      - name: Set up Python 3.14.3
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
-          python-version: "3.13.14"
+          python-version: "3.14.3"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0

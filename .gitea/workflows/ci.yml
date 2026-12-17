@@ -42,7 +42,7 @@ jobs:
           git checkout --detach "$SOURCE_SHA"
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
-      - name: Bootstrap pinned uv and CPython 3.13.14
+      - name: Bootstrap pinned uv and CPython 3.14.7
         env:
           UV_ARCHIVE_SHA256: e490a6464492183c5d4534a5527fb4440f7f2bb2f228162ad7e4afe076dc0224
           UV_VERSION: 0.11.28
@@ -61,11 +61,21 @@ jobs:
             "uv 0.11.28"|"uv 0.11.28 "*) ;;
             *) printf 'Unexpected uv version: %s\n' "$uv_version_output" >&2; exit 1 ;;
           esac
-          UV_PYTHON_DOWNLOADS=automatic "$tool_dir/uv" python install 3.13.14
+          manifest=ci/python-downloads.json
+          echo "1f6f161e587ce4fe0338f96feb75dff770e8a8daeecdb0f884e29e1841c4e700  $manifest" | sha256sum -c -
+          UV_PYTHON_INSTALL_DIR="$(mktemp -d "$RUNNER_TEMP/python314.XXXXXX")"
+          export UV_PYTHON_INSTALL_DIR
+          UV_PYTHON_DOWNLOADS=manual "$tool_dir/uv" python install --no-bin --python-downloads-json-url "$manifest" 3.14.7
+          python_bin="$("$tool_dir/uv" python find --managed-python --resolve-links --python-downloads-json-url "$manifest" 3.14.7)"
+          echo "4f43b25b39a5db0144b949fef5587aac333be2f4ae5f793a479ccb424cf7c22f  $python_bin" | sha256sum -c -
+          {
+            echo "UV_PYTHON_INSTALL_DIR=$UV_PYTHON_INSTALL_DIR"
+            echo "UV_PYTHON=$python_bin"
+            echo "UV_PYTHON_DOWNLOADS=never"
+          } >> "$GITHUB_ENV"
           printf '%s\n' "$tool_dir" >> "$GITHUB_PATH"
-          printf 'UV_PYTHON=%s\nUV_PYTHON_DOWNLOADS=never\n' 3.13.14 >> "$GITHUB_ENV"
-          UV_PYTHON_DOWNLOADS=never "$tool_dir/uv" run --no-project --python 3.13.14 \
-            python -I -c 'import platform, sys; assert sys.version_info[:3] == (3, 13, 14); assert platform.python_implementation() == "CPython"'
+          UV_PYTHON_DOWNLOADS=never "$tool_dir/uv" run --no-project --python "$python_bin" \
+            python -I -c 'import platform, sys; assert sys.version_info[:3] == (3, 14, 7); assert platform.python_implementation() == "CPython"'
 
       - name: Sync locked development dependencies
         run: |
@@ -129,7 +139,7 @@ jobs:
           git checkout --detach "$SOURCE_SHA"
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
-      - name: Bootstrap pinned uv and CPython 3.13.14
+      - name: Bootstrap pinned uv and CPython 3.14.7
         env:
           UV_ARCHIVE_SHA256: e490a6464492183c5d4534a5527fb4440f7f2bb2f228162ad7e4afe076dc0224
           UV_VERSION: 0.11.28
@@ -148,11 +158,21 @@ jobs:
             "uv 0.11.28"|"uv 0.11.28 "*) ;;
             *) printf 'Unexpected uv version: %s\n' "$uv_version_output" >&2; exit 1 ;;
           esac
-          UV_PYTHON_DOWNLOADS=automatic "$tool_dir/uv" python install 3.13.14
+          manifest=ci/python-downloads.json
+          echo "1f6f161e587ce4fe0338f96feb75dff770e8a8daeecdb0f884e29e1841c4e700  $manifest" | sha256sum -c -
+          UV_PYTHON_INSTALL_DIR="$(mktemp -d "$RUNNER_TEMP/python314.XXXXXX")"
+          export UV_PYTHON_INSTALL_DIR
+          UV_PYTHON_DOWNLOADS=manual "$tool_dir/uv" python install --no-bin --python-downloads-json-url "$manifest" 3.14.7
+          python_bin="$("$tool_dir/uv" python find --managed-python --resolve-links --python-downloads-json-url "$manifest" 3.14.7)"
+          echo "4f43b25b39a5db0144b949fef5587aac333be2f4ae5f793a479ccb424cf7c22f  $python_bin" | sha256sum -c -
+          {
+            echo "UV_PYTHON_INSTALL_DIR=$UV_PYTHON_INSTALL_DIR"
+            echo "UV_PYTHON=$python_bin"
+            echo "UV_PYTHON_DOWNLOADS=never"
+          } >> "$GITHUB_ENV"
           printf '%s\n' "$tool_dir" >> "$GITHUB_PATH"
-          printf 'UV_PYTHON=%s\nUV_PYTHON_DOWNLOADS=never\n' 3.13.14 >> "$GITHUB_ENV"
-          UV_PYTHON_DOWNLOADS=never "$tool_dir/uv" run --no-project --python 3.13.14 \
-            python -I -c 'import platform, sys; assert sys.version_info[:3] == (3, 13, 14); assert platform.python_implementation() == "CPython"'
+          UV_PYTHON_DOWNLOADS=never "$tool_dir/uv" run --no-project --python "$python_bin" \
+            python -I -c 'import platform, sys; assert sys.version_info[:3] == (3, 14, 7); assert platform.python_implementation() == "CPython"'
 
       - name: Sync locked test dependencies
         run: |
@@ -206,7 +226,7 @@ jobs:
           git checkout --detach "$SOURCE_SHA"
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
-      - name: Bootstrap pinned uv and CPython 3.13.14
+      - name: Bootstrap pinned uv and CPython 3.14.7
         env:
           UV_ARCHIVE_SHA256: e490a6464492183c5d4534a5527fb4440f7f2bb2f228162ad7e4afe076dc0224
           UV_VERSION: 0.11.28
@@ -225,11 +245,21 @@ jobs:
             "uv 0.11.28"|"uv 0.11.28 "*) ;;
             *) printf 'Unexpected uv version: %s\n' "$uv_version_output" >&2; exit 1 ;;
           esac
-          UV_PYTHON_DOWNLOADS=automatic "$tool_dir/uv" python install 3.13.14
+          manifest=ci/python-downloads.json
+          echo "1f6f161e587ce4fe0338f96feb75dff770e8a8daeecdb0f884e29e1841c4e700  $manifest" | sha256sum -c -
+          UV_PYTHON_INSTALL_DIR="$(mktemp -d "$RUNNER_TEMP/python314.XXXXXX")"
+          export UV_PYTHON_INSTALL_DIR
+          UV_PYTHON_DOWNLOADS=manual "$tool_dir/uv" python install --no-bin --python-downloads-json-url "$manifest" 3.14.7
+          python_bin="$("$tool_dir/uv" python find --managed-python --resolve-links --python-downloads-json-url "$manifest" 3.14.7)"
+          echo "4f43b25b39a5db0144b949fef5587aac333be2f4ae5f793a479ccb424cf7c22f  $python_bin" | sha256sum -c -
+          {
+            echo "UV_PYTHON_INSTALL_DIR=$UV_PYTHON_INSTALL_DIR"
+            echo "UV_PYTHON=$python_bin"
+            echo "UV_PYTHON_DOWNLOADS=never"
+          } >> "$GITHUB_ENV"
           printf '%s\n' "$tool_dir" >> "$GITHUB_PATH"
-          printf 'UV_PYTHON=%s\nUV_PYTHON_DOWNLOADS=never\n' 3.13.14 >> "$GITHUB_ENV"
-          UV_PYTHON_DOWNLOADS=never "$tool_dir/uv" run --no-project --python 3.13.14 \
-            python -I -c 'import platform, sys; assert sys.version_info[:3] == (3, 13, 14); assert platform.python_implementation() == "CPython"'
+          UV_PYTHON_DOWNLOADS=never "$tool_dir/uv" run --no-project --python "$python_bin" \
+            python -I -c 'import platform, sys; assert sys.version_info[:3] == (3, 14, 7); assert platform.python_implementation() == "CPython"'
 
       - name: Sync locked test dependencies
         run: |
@@ -294,7 +324,7 @@ jobs:
           git checkout --detach "$SOURCE_SHA"
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
-      - name: Bootstrap pinned uv and CPython 3.13.14
+      - name: Bootstrap pinned uv and CPython 3.14.7
         env:
           UV_ARCHIVE_SHA256: e490a6464492183c5d4534a5527fb4440f7f2bb2f228162ad7e4afe076dc0224
           UV_VERSION: 0.11.28
@@ -313,11 +343,21 @@ jobs:
             "uv 0.11.28"|"uv 0.11.28 "*) ;;
             *) printf 'Unexpected uv version: %s\n' "$uv_version_output" >&2; exit 1 ;;
           esac
-          UV_PYTHON_DOWNLOADS=automatic "$tool_dir/uv" python install 3.13.14
+          manifest=ci/python-downloads.json
+          echo "1f6f161e587ce4fe0338f96feb75dff770e8a8daeecdb0f884e29e1841c4e700  $manifest" | sha256sum -c -
+          UV_PYTHON_INSTALL_DIR="$(mktemp -d "$RUNNER_TEMP/python314.XXXXXX")"
+          export UV_PYTHON_INSTALL_DIR
+          UV_PYTHON_DOWNLOADS=manual "$tool_dir/uv" python install --no-bin --python-downloads-json-url "$manifest" 3.14.7
+          python_bin="$("$tool_dir/uv" python find --managed-python --resolve-links --python-downloads-json-url "$manifest" 3.14.7)"
+          echo "4f43b25b39a5db0144b949fef5587aac333be2f4ae5f793a479ccb424cf7c22f  $python_bin" | sha256sum -c -
+          {
+            echo "UV_PYTHON_INSTALL_DIR=$UV_PYTHON_INSTALL_DIR"
+            echo "UV_PYTHON=$python_bin"
+            echo "UV_PYTHON_DOWNLOADS=never"
+          } >> "$GITHUB_ENV"
           printf '%s\n' "$tool_dir" >> "$GITHUB_PATH"
-          printf 'UV_PYTHON=%s\nUV_PYTHON_DOWNLOADS=never\n' 3.13.14 >> "$GITHUB_ENV"
-          UV_PYTHON_DOWNLOADS=never "$tool_dir/uv" run --no-project --python 3.13.14 \
-            python -I -c 'import platform, sys; assert sys.version_info[:3] == (3, 13, 14); assert platform.python_implementation() == "CPython"'
+          UV_PYTHON_DOWNLOADS=never "$tool_dir/uv" run --no-project --python "$python_bin" \
+            python -I -c 'import platform, sys; assert sys.version_info[:3] == (3, 14, 7); assert platform.python_implementation() == "CPython"'
 
       - name: Sync locked docs and build dependencies
         run: |

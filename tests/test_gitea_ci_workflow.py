@@ -67,7 +67,7 @@ def test_every_job_bootstraps_the_pinned_python_toolchain() -> None:
         step
         for job in _workflow()["jobs"].values()
         for step in job["steps"]
-        if step.get("name") == "Bootstrap pinned uv and CPython 3.13.14"
+        if step.get("name") == "Bootstrap pinned uv and CPython 3.14.7"
     ]
 
     assert len(bootstrap_steps) == 4
@@ -79,7 +79,9 @@ def test_every_job_bootstraps_the_pinned_python_toolchain() -> None:
             "UV_VERSION": "0.11.28",
         }
         assert "uses" not in step
-        assert "python install 3.13.14" in step["run"]
+        assert (
+            'python install --no-bin --python-downloads-json-url "$manifest" 3.14.7' in step["run"]
+        )
         assert "UV_PYTHON_DOWNLOADS=never" in step["run"]
 
 

@@ -18,16 +18,16 @@ FULL_SHA_ACTION = re.compile(r"^[^\s@]+@[0-9a-f]{40}$")
 
 def test_python_support_floor_is_consistent() -> None:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    assert project["project"]["requires-python"] == ">=3.13"
-    assert project["tool"]["ruff"]["target-version"] == "py313"
-    assert project["tool"]["pyright"]["pythonVersion"] == "3.13"
+    assert project["project"]["requires-python"] == ">=3.14"
+    assert project["tool"]["ruff"]["target-version"] == "py314"
+    assert project["tool"]["pyright"]["pythonVersion"] == "3.14"
 
     workflow_text = "\n".join(
         path.read_text(encoding="utf-8")
         for path in [*GITHUB_WORKFLOWS.glob("*.yml"), *GITEA_WORKFLOWS.glob("*.yml")]
     )
-    assert not re.search(r'python-version:\s*["\[]?3\.(?:10|11|12)(?:[.\]",]|$)', workflow_text)
-    assert 'python-version: "3.13.14"' in workflow_text
+    assert not re.search(r'python-version:\s*["\[]?3\.(?:10|11|12|13)(?:[.\]",]|$)', workflow_text)
+    assert 'python-version: "3.14.3"' in workflow_text
 
 
 def _workflow(path: Path) -> dict[str, Any]:
@@ -278,7 +278,7 @@ def test_gitea_package_metadata_is_identity_bound() -> None:
     assert "local or development segments" in gitea_text
     assert "github.server_url" in gitea_text
     assert "https://git.nmulti.cloud" in gitea_text
-    assert 'python-version: "3.13.14"' in gitea_text
+    assert 'python-version: "3.14.3"' in gitea_text
     assert "uv run --locked python - <<'PY'" in gitea_text
     meta = next(
         step for step in prepare["steps"] if step.get("name") == "Validate tag and package metadata"
@@ -599,8 +599,8 @@ def test_no_other_gitea_workflow_or_runner_receives_package_credentials() -> Non
 def test_current_python_base_and_direct_apk_inputs_are_pinned() -> None:
     dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
     reviewed = (
-        "python:3.13.14-alpine3.24@"
-        "sha256:399babc8b49529dabfd9c922f2b5eea81d611e4512e3ed250d75bd2e7683f4b0"
+        "python:3.14.11-alpine3.24@"
+        "sha256:648478d95d4e8bc6962522ad90027fbef3ffce2cfe17f964138dfab8f2c5b6c7"
     )
     assert dockerfile.count(reviewed) == 3
     for package in (
@@ -618,7 +618,7 @@ def test_current_python_base_and_direct_apk_inputs_are_pinned() -> None:
         for path in [*GITHUB_WORKFLOWS.glob("*.yml"), *GITEA_WORKFLOWS.glob("*.yml")]
     )
     assert "3.13.3" not in all_workflow_text
-    assert 'python-version: "3.13.14"' in all_workflow_text
+    assert 'python-version: "3.14.3"' in all_workflow_text
 
 
 def test_container_helper_images_and_artifacts_are_identity_bound() -> None:

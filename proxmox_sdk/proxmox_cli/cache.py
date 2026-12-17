@@ -52,7 +52,7 @@ class Cache:
                 return None
 
             return data["value"]
-        except (json.JSONDecodeError, KeyError):
+        except json.JSONDecodeError, KeyError:
             # Invalid cache file, remove it
             cache_file.unlink()
             return None

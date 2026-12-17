@@ -28,7 +28,7 @@ Container runtime configuration for the `proxmox-sdk` service. This directory ho
 The `Dockerfile` at the repo root uses six functional stages plus a final raw alias:
 
 1. **builder** — installs the locked, non-editable project plus exact Granian
-   into `/app/.venv` (reviewed Python 3.13.14/Alpine 3.24 multi-arch digest)
+   into `/app/.venv` (reviewed Python 3.14.11/Alpine 3.24 multi-arch digest)
 2. **runtime-base** — minimal Alpine Python image with the virtualenv copied in
 3. **raw** (default) — pure uvicorn, no proxy; `docker build .` produces this image
 4. **nginx** — extends raw; adds nginx + supervisor + mkcert, HTTPS-only

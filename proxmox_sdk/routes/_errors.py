@@ -53,7 +53,7 @@ def with_error_translation(
         async def _wrapper(*args: Any, **kwargs: Any) -> Any:
             try:
                 return await func(*args, **kwargs)
-            except (HTTPException, ProxmoxOpenAPIException):
+            except HTTPException, ProxmoxOpenAPIException:
                 raise
             except Exception as error:
                 raise ProxmoxOpenAPIException(

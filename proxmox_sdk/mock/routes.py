@@ -412,12 +412,12 @@ def _coerce_value(value: Any, schema: dict[str, Any] | None) -> Any:
     if schema_type == "integer":
         try:
             return int(value)
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             raise HTTPException(status_code=422, detail=f"Invalid integer value: {value!r}")
     if schema_type == "number":
         try:
             return float(value)
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             raise HTTPException(status_code=422, detail=f"Invalid number value: {value!r}")
     if schema_type == "boolean":
         if isinstance(value, bool):

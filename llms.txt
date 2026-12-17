@@ -23,7 +23,7 @@ Core capabilities:
 
 - Package name: proxmox-sdk
 - Current version: 0.0.15
-- Python: >= 3.13
+- Python: >= 3.14
 - License: MIT
 
 ## Primary Runtime Modes

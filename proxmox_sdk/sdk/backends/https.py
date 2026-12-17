@@ -689,7 +689,7 @@ class HttpsBackend(AbstractBackend):
             body.extend(chunk)
         try:
             return json.loads(body)
-        except (UnicodeDecodeError, json.JSONDecodeError):
+        except UnicodeDecodeError, json.JSONDecodeError:
             return {"data": body.decode(errors="replace")}
 
     async def _upload(

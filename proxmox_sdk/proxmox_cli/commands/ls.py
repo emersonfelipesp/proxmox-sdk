@@ -36,7 +36,7 @@ def _apply_filter(result: list[dict], filter_expr: str) -> list[dict]:
             return [r for r in result if r.get(field) == value]
         else:
             return result
-    except (ValueError, KeyError):
+    except ValueError, KeyError:
         return result
 
 

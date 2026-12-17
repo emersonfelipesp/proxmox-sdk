@@ -264,7 +264,7 @@ class SharedMemoryMockStore:
         """Deserialize the shared-memory payload into a normalized state mapping."""
         try:
             length = int.from_bytes(self._shm.buf[:_STATE_HEADER_BYTES], "big")
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             return self._default_state()
 
         max_bytes = self._state_bytes - _STATE_HEADER_BYTES
@@ -274,7 +274,7 @@ class SharedMemoryMockStore:
         try:
             payload = bytes(self._shm.buf[_STATE_HEADER_BYTES : _STATE_HEADER_BYTES + length])
             state = _json_loads_bytes(payload)
-        except (UnicodeDecodeError, json.JSONDecodeError, ValueError, TypeError):
+        except UnicodeDecodeError, json.JSONDecodeError, ValueError, TypeError:
             return self._default_state()
 
         return self._normalize_state(state)
@@ -773,7 +773,7 @@ def shared_mock_store(
                 try:
                     _cleanup_stale_states(resolved_namespace, resolved_owner)
                     cached = _create_or_attach_store(resolved_owner, resolved_namespace)
-                except (OSError, ImportError):
+                except OSError, ImportError:
                     logger.warning(
                         "POSIX shared memory unavailable; falling back to DictMockStore",
                         extra={"namespace": resolved_namespace, "owner_pid": resolved_owner},

@@ -37,7 +37,7 @@ jobs:
         with:
           version: "0.11.28"
           enable-cache: false
-          python-version: "3.13.14"
+          python-version: "3.14.3"
 
       - name: Detect and resolve version tag
         id: detect
@@ -109,7 +109,7 @@ jobs:
         with:
           version: "0.11.28"
           enable-cache: true
-          python-version: "3.13.14"
+          python-version: "3.14.3"
 
       - name: Sync dependencies with playwright extras
         run: |

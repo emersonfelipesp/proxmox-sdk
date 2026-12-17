@@ -128,7 +128,7 @@ class AiohttpTransport:
                 if text:
                     try:
                         body = await response.json(content_type=None)
-                    except (ValueError, aiohttp.ContentTypeError):
+                    except ValueError, aiohttp.ContentTypeError:
                         body = None
                 return HttpResponse(
                     status=response.status,

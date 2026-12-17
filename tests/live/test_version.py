@@ -95,7 +95,7 @@ def _major_minor(version: str) -> tuple[int, int]:
     parts = version.split(".")
     try:
         return int(parts[0]), int(parts[1])
-    except (IndexError, ValueError):
+    except IndexError, ValueError:
         return (0, 0)
 
 

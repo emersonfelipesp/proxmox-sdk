@@ -52,7 +52,7 @@ def _wheel() -> bytes:
         "Name: proxmox-sdk\n"
         f"Version: {VERSION}\n"
         "Summary: test package\n"
-        "Requires-Python: >=3.13\n\n"
+        "Requires-Python: >=3.14\n\n"
     ).encode()
     with zipfile.ZipFile(result, "w") as archive:
         info = zipfile.ZipInfo(
@@ -72,7 +72,7 @@ def _sdist(*, roots: tuple[str, ...] = (f"proxmox_sdk-{VERSION}",)) -> bytes:
         "Name: proxmox-sdk\n"
         f"Version: {VERSION}\n"
         "Summary: test package\n"
-        "Requires-Python: >=3.13\n\n"
+        "Requires-Python: >=3.14\n\n"
     ).encode()
     with gzip.GzipFile(fileobj=result, mode="wb", mtime=0) as compressed:
         with tarfile.open(fileobj=compressed, mode="w") as archive:

@@ -1,7 +1,7 @@
 # Build dependencies and the app into a virtualenv with uv from the checked-out repo.
 # The index digest is multi-architecture (amd64 + arm64 among others), so every
-# supported build resolves the reviewed Python 3.13.14 / Alpine 3.24 image.
-FROM python:3.13.14-alpine3.24@sha256:399babc8b49529dabfd9c922f2b5eea81d611e4512e3ed250d75bd2e7683f4b0 AS builder
+# supported build resolves the reviewed Python 3.14.11 / Alpine 3.24 image.
+FROM python:3.14.11-alpine3.24@sha256:648478d95d4e8bc6962522ad90027fbef3ffce2cfe17f964138dfab8f2c5b6c7 AS builder
 
 WORKDIR /app
 
@@ -48,7 +48,7 @@ RUN uv sync \
     --no-editable
 
 # Application tree + venv only (shared by all runtime images).
-FROM python:3.13.14-alpine3.24@sha256:399babc8b49529dabfd9c922f2b5eea81d611e4512e3ed250d75bd2e7683f4b0 AS runtime-base
+FROM python:3.14.11-alpine3.24@sha256:648478d95d4e8bc6962522ad90027fbef3ffce2cfe17f964138dfab8f2c5b6c7 AS runtime-base
 
 # Create a non-root user
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
@@ -154,7 +154,7 @@ CMD []
 #   PROXMOX_SDK_WHEEL        — basename of the verified wheel under dist/
 #   PROXMOX_SDK_WHEEL_SHA256 — SHA256 computed from the served PyPI bytes
 #   PROXMOX_MOCK_SERVICE — service variant baked into the image (default: all)
-FROM python:3.13.14-alpine3.24@sha256:399babc8b49529dabfd9c922f2b5eea81d611e4512e3ed250d75bd2e7683f4b0 AS pypi-raw
+FROM python:3.14.11-alpine3.24@sha256:648478d95d4e8bc6962522ad90027fbef3ffce2cfe17f964138dfab8f2c5b6c7 AS pypi-raw
 
 ARG PROXMOX_SDK_VERSION
 ARG PROXMOX_SDK_WHEEL

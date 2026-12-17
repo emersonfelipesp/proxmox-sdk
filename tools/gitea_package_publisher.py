@@ -64,7 +64,7 @@ EXPECTED_BUILD_TOOLS = {
     "setuptools": "83.0.0",
     "wheel": "0.47.0",
 }
-EXPECTED_PYTHON_VERSION = "3.13.14"
+EXPECTED_PYTHON_VERSION = "3.14.3"
 PAYLOAD_NAME = "proxmox-sdk-gitea-candidate.tar"
 SEAL_MANIFEST_NAME = "seal-manifest.json"
 MAX_CONTROL_BYTES = 4 * 1024 * 1024

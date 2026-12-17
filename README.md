@@ -55,7 +55,7 @@ so editable imports cannot hide missing package data.
 
 ## Installation
 
-Python 3.13 or newer is required.
+Python 3.14 or newer is required.
 
 ```bash
 pip install proxmox-sdk
@@ -259,7 +259,7 @@ uv run pyright proxmox_sdk
 
 All images are **Alpine-based** (smaller footprint), built from this repository
 with **uv** and **`uv.lock`** in a multi-stage Dockerfile. The Python and uv
-multi-architecture images are pinned by digest (currently Python 3.13.14 on
+multi-architecture images are pinned by digest (currently Python 3.14.11 on
 Alpine 3.24), direct APK inputs and Granian are exact-versioned, and each
 architecture-specific mkcert download is checked against a reviewed SHA256
 before it enters an image. Three server variants are published to Docker Hub:

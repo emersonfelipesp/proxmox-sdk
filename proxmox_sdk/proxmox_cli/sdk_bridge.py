@@ -112,7 +112,7 @@ class ProxmoxSDKBridge:
                             # Extract parameter and call
                             param = component.split("(")[1].rstrip(")")
                             resource = resource(param)
-                    except (AttributeError, TypeError):
+                    except AttributeError, TypeError:
                         raise BackendError(
                             f"Cannot navigate to component: {component}",
                             backend=self.sdk._backend,  # type: ignore
