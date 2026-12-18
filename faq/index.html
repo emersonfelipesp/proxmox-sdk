@@ -3137,7 +3137,7 @@ run <code>proxmox-sdk-codegen</code> against your node and pass
 <p>See the <a href="../quickstart/">Quick Start Guide</a> for more details.</p>
 <h3 id="what-are-the-system-requirements">What are the system requirements?<a class="headerlink" href="#what-are-the-system-requirements" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Python:</strong> 3.11 or later (required)</li>
+<li><strong>Python:</strong> 3.14 or later (required)</li>
 <li><strong>Memory:</strong> ~100MB (mock) or ~80MB (real)</li>
 <li><strong>Disk:</strong> ~50MB installed</li>
 <li><strong>OS:</strong> Linux, macOS, Windows (any platform with Python support)</li>
@@ -3357,7 +3357,7 @@ durable application data.</p>
 <p>If startup is significantly slower:
 1. Check disk I/O performance
 2. Ensure you're not in debug mode with hot-reload (use <code>--reload</code> only for development)
-3. Verify Python version (3.11+ recommended for best performance)
+3. Verify Python version (3.14+ is required)
 4. Verify generated metadata exists for the selected schema version:
    <code>proxmox_sdk/generated/proxmox/&lt;version&gt;/route_metadata.json</code></p>
 <h3 id="high-memory-usage">High memory usage<a class="headerlink" href="#high-memory-usage" title="Permanent link">&para;</a></h3>

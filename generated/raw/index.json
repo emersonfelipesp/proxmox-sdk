@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-03T22:52:16.577749+00:00",
+    "generated_at": "2026-12-18T18:40:46.424585+00:00",
     "proxmox_invocation": [
       "/home/runner/work/proxmox-sdk/proxmox-sdk/.venv/bin/proxmox"
     ]
@@ -13,7 +13,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.525,
+      "elapsed_seconds": 0.45,
       "truncated": false
     },
     {
@@ -24,7 +24,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.457,
+      "elapsed_seconds": 0.373,
       "truncated": false
     },
     {
@@ -35,7 +35,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.442,
+      "elapsed_seconds": 0.36,
       "truncated": false
     },
     {
@@ -46,7 +46,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.443,
+      "elapsed_seconds": 0.353,
       "truncated": false
     },
     {
@@ -58,7 +58,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.442,
+      "elapsed_seconds": 0.349,
       "truncated": false
     },
     {
@@ -70,7 +70,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.446,
+      "elapsed_seconds": 0.347,
       "truncated": false
     },
     {
@@ -82,7 +82,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.445,
+      "elapsed_seconds": 0.357,
       "truncated": false
     },
     {
@@ -94,7 +94,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.449,
+      "elapsed_seconds": 0.364,
       "truncated": false
     },
     {
@@ -106,7 +106,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.451,
+      "elapsed_seconds": 0.352,
       "truncated": false
     },
     {
@@ -118,7 +118,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.448,
+      "elapsed_seconds": 0.351,
       "truncated": false
     },
     {
@@ -130,7 +130,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.448,
+      "elapsed_seconds": 0.353,
       "truncated": false
     },
     {
@@ -142,7 +142,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.451,
+      "elapsed_seconds": 0.348,
       "truncated": false
     },
     {
@@ -154,7 +154,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.463,
+      "elapsed_seconds": 0.353,
       "truncated": false
     },
     {
@@ -166,7 +166,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.454,
+      "elapsed_seconds": 0.348,
       "truncated": false
     },
     {
@@ -178,7 +178,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.459,
+      "elapsed_seconds": 0.351,
       "truncated": false
     },
     {
@@ -190,7 +190,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.45,
+      "elapsed_seconds": 0.348,
       "truncated": false
     },
     {
@@ -202,7 +202,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.457,
+      "elapsed_seconds": 0.347,
       "truncated": false
     },
     {
@@ -214,7 +214,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.453,
+      "elapsed_seconds": 0.344,
       "truncated": false
     },
     {
@@ -226,7 +226,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.455,
+      "elapsed_seconds": 0.346,
       "truncated": false
     },
     {
@@ -237,7 +237,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.447,
+      "elapsed_seconds": 0.364,
       "truncated": false
     },
     {
@@ -248,7 +248,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.451,
+      "elapsed_seconds": 0.362,
       "truncated": false
     },
     {
@@ -259,7 +259,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.449,
+      "elapsed_seconds": 0.353,
       "truncated": false
     },
     {
@@ -270,7 +270,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.456,
+      "elapsed_seconds": 0.378,
       "truncated": false
     },
     {
@@ -281,7 +281,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.451,
+      "elapsed_seconds": 0.357,
       "truncated": false
     },
     {
@@ -292,7 +292,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.456,
+      "elapsed_seconds": 0.363,
       "truncated": false
     },
     {
@@ -303,7 +303,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.453,
+      "elapsed_seconds": 0.375,
       "truncated": false
     },
     {
@@ -314,7 +314,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.453,
+      "elapsed_seconds": 0.398,
       "truncated": false
     },
     {
@@ -325,7 +325,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.45,
+      "elapsed_seconds": 0.364,
       "truncated": false
     },
     {
@@ -337,7 +337,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.449,
+      "elapsed_seconds": 0.374,
       "truncated": false
     },
     {
@@ -348,7 +348,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.489,
+      "elapsed_seconds": 0.442,
       "truncated": false
     },
     {
@@ -359,7 +359,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.474,
+      "elapsed_seconds": 0.398,
       "truncated": false
     },
     {
@@ -370,7 +370,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.47,
+      "elapsed_seconds": 0.382,
       "truncated": false
     },
     {
@@ -381,7 +381,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.481,
+      "elapsed_seconds": 0.389,
       "truncated": false
     },
     {
@@ -392,7 +392,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.492,
+      "elapsed_seconds": 0.384,
       "truncated": false
     },
     {
@@ -404,7 +404,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.46,
+      "elapsed_seconds": 0.4,
       "truncated": false
     },
     {
@@ -415,7 +415,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.453,
+      "elapsed_seconds": 0.395,
       "truncated": false
     },
     {
@@ -427,7 +427,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.46,
+      "elapsed_seconds": 0.377,
       "truncated": false
     },
     {
@@ -440,7 +440,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.443,
+      "elapsed_seconds": 0.388,
       "truncated": false
     },
     {
@@ -454,7 +454,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.445,
+      "elapsed_seconds": 0.387,
       "truncated": false
     },
     {
@@ -468,7 +468,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.448,
+      "elapsed_seconds": 0.37,
       "truncated": false
     },
     {
@@ -482,7 +482,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.45,
+      "elapsed_seconds": 0.379,
       "truncated": false
     },
     {
@@ -495,7 +495,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.447,
+      "elapsed_seconds": 0.363,
       "truncated": false
     },
     {
@@ -509,7 +509,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.46,
+      "elapsed_seconds": 0.387,
       "truncated": false
     },
     {
@@ -523,7 +523,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.453,
+      "elapsed_seconds": 0.373,
       "truncated": false
     },
     {
@@ -537,7 +537,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.45,
+      "elapsed_seconds": 0.372,
       "truncated": false
     },
     {
@@ -550,7 +550,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.459,
+      "elapsed_seconds": 0.37,
       "truncated": false
     },
     {
@@ -564,7 +564,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.459,
+      "elapsed_seconds": 0.387,
       "truncated": false
     },
     {
@@ -578,7 +578,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.463,
+      "elapsed_seconds": 0.446,
       "truncated": false
     },
     {
@@ -592,7 +592,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.453,
+      "elapsed_seconds": 0.373,
       "truncated": false
     },
     {
@@ -606,7 +606,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.454,
+      "elapsed_seconds": 0.389,
       "truncated": false
     },
     {
@@ -620,7 +620,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.457,
+      "elapsed_seconds": 0.388,
       "truncated": false
     },
     {
@@ -632,7 +632,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.454,
+      "elapsed_seconds": 0.373,
       "truncated": false
     },
     {
@@ -645,7 +645,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.45,
+      "elapsed_seconds": 0.367,
       "truncated": false
     },
     {
@@ -658,7 +658,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.454,
+      "elapsed_seconds": 0.366,
       "truncated": false
     },
     {
@@ -670,7 +670,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.445,
+      "elapsed_seconds": 0.395,
       "truncated": false
     },
     {
@@ -683,7 +683,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.443,
+      "elapsed_seconds": 0.393,
       "truncated": false
     },
     {
@@ -697,7 +697,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.454,
+      "elapsed_seconds": 0.367,
       "truncated": false
     },
     {
@@ -711,7 +711,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.466,
+      "elapsed_seconds": 0.363,
       "truncated": false
     },
     {
@@ -724,7 +724,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.461,
+      "elapsed_seconds": 0.357,
       "truncated": false
     },
     {
@@ -738,7 +738,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.466,
+      "elapsed_seconds": 0.364,
       "truncated": false
     },
     {
@@ -751,7 +751,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.452,
+      "elapsed_seconds": 0.36,
       "truncated": false
     },
     {
@@ -765,7 +765,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.457,
+      "elapsed_seconds": 0.378,
       "truncated": false
     },
     {
@@ -778,7 +778,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.454,
+      "elapsed_seconds": 0.381,
       "truncated": false
     },
     {
@@ -792,7 +792,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.463,
+      "elapsed_seconds": 0.37,
       "truncated": false
     },
     {
@@ -806,7 +806,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.452,
+      "elapsed_seconds": 0.358,
       "truncated": false
     },
     {
@@ -818,7 +818,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.447,
+      "elapsed_seconds": 0.363,
       "truncated": false
     },
     {
@@ -831,7 +831,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.451,
+      "elapsed_seconds": 0.365,
       "truncated": false
     },
     {
@@ -845,7 +845,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.452,
+      "elapsed_seconds": 0.37,
       "truncated": false
     },
     {
@@ -859,7 +859,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.455,
+      "elapsed_seconds": 0.374,
       "truncated": false
     },
     {
@@ -873,7 +873,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.452,
+      "elapsed_seconds": 0.376,
       "truncated": false
     },
     {
@@ -887,7 +887,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.462,
+      "elapsed_seconds": 0.375,
       "truncated": false
     },
     {
@@ -901,7 +901,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.451,
+      "elapsed_seconds": 0.378,
       "truncated": false
     },
     {
@@ -915,7 +915,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.45,
+      "elapsed_seconds": 0.376,
       "truncated": false
     },
     {
@@ -929,7 +929,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.458,
+      "elapsed_seconds": 0.37,
       "truncated": false
     },
     {
@@ -943,7 +943,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.471,
+      "elapsed_seconds": 0.371,
       "truncated": false
     },
     {
@@ -956,7 +956,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.469,
+      "elapsed_seconds": 0.358,
       "truncated": false
     },
     {
@@ -970,7 +970,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.456,
+      "elapsed_seconds": 0.361,
       "truncated": false
     },
     {
@@ -984,7 +984,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.46,
+      "elapsed_seconds": 0.377,
       "truncated": false
     },
     {
@@ -997,7 +997,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.456,
+      "elapsed_seconds": 0.388,
       "truncated": false
     },
     {
@@ -1011,7 +1011,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.455,
+      "elapsed_seconds": 0.394,
       "truncated": false
     },
     {
@@ -1025,7 +1025,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.454,
+      "elapsed_seconds": 0.354,
       "truncated": false
     },
     {
@@ -1039,7 +1039,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.452,
+      "elapsed_seconds": 0.383,
       "truncated": false
     },
     {
@@ -1053,7 +1053,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.452,
+      "elapsed_seconds": 0.44,
       "truncated": false
     },
     {
@@ -1067,7 +1067,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.453,
+      "elapsed_seconds": 0.37,
       "truncated": false
     },
     {
@@ -1081,7 +1081,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.461,
+      "elapsed_seconds": 0.362,
       "truncated": false
     },
     {
@@ -1095,7 +1095,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.462,
+      "elapsed_seconds": 0.359,
       "truncated": false
     },
     {
@@ -1109,7 +1109,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.457,
+      "elapsed_seconds": 0.366,
       "truncated": false
     },
     {
@@ -1122,7 +1122,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.452,
+      "elapsed_seconds": 0.367,
       "truncated": false
     },
     {
@@ -1135,7 +1135,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.449,
+      "elapsed_seconds": 0.37,
       "truncated": false
     },
     {
@@ -1147,7 +1147,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.45,
+      "elapsed_seconds": 0.39,
       "truncated": false
     },
     {
@@ -1160,7 +1160,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.458,
+      "elapsed_seconds": 0.387,
       "truncated": false
     },
     {
@@ -1173,7 +1173,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.455,
+      "elapsed_seconds": 0.375,
       "truncated": false
     },
     {
@@ -1186,7 +1186,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.456,
+      "elapsed_seconds": 0.371,
       "truncated": false
     },
     {
@@ -1199,7 +1199,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.462,
+      "elapsed_seconds": 0.365,
       "truncated": false
     },
     {
@@ -1212,7 +1212,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.464,
+      "elapsed_seconds": 0.411,
       "truncated": false
     },
     {
@@ -1224,7 +1224,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.457,
+      "elapsed_seconds": 0.374,
       "truncated": false
     },
     {
@@ -1237,7 +1237,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.456,
+      "elapsed_seconds": 0.372,
       "truncated": false
     },
     {
@@ -1250,7 +1250,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.457,
+      "elapsed_seconds": 0.366,
       "truncated": false
     },
     {
@@ -1262,7 +1262,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.461,
+      "elapsed_seconds": 0.364,
       "truncated": false
     },
     {
@@ -1274,7 +1274,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.457,
+      "elapsed_seconds": 0.381,
       "truncated": false
     },
     {
@@ -1286,7 +1286,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.45,
+      "elapsed_seconds": 0.361,
       "truncated": false
     },
     {
@@ -1299,7 +1299,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.453,
+      "elapsed_seconds": 0.371,
       "truncated": false
     },
     {
@@ -1312,7 +1312,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.463,
+      "elapsed_seconds": 0.381,
       "truncated": false
     },
     {
@@ -1325,7 +1325,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.451,
+      "elapsed_seconds": 0.397,
       "truncated": false
     },
     {
@@ -1338,7 +1338,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.454,
+      "elapsed_seconds": 0.401,
       "truncated": false
     },
     {
@@ -1351,7 +1351,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.455,
+      "elapsed_seconds": 0.38,
       "truncated": false
     },
     {
@@ -1362,7 +1362,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.449,
+      "elapsed_seconds": 0.401,
       "truncated": false
     },
     {
@@ -1373,7 +1373,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.45,
+      "elapsed_seconds": 0.375,
       "truncated": false
     },
     {
@@ -1384,7 +1384,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.451,
+      "elapsed_seconds": 0.362,
       "truncated": false
     },
     {
@@ -1395,7 +1395,7 @@
         "--help"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.462,
+      "elapsed_seconds": 0.388,
       "truncated": false
     }
   ]
