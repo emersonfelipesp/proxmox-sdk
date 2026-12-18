@@ -1534,7 +1534,7 @@ wheels = [
 
 [[package]]
 name = "proxmox-sdk"
-version = "0.0.16.post3"
+version = "0.0.17rc1"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
