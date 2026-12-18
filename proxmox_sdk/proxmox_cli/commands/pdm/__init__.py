@@ -26,7 +26,7 @@ operation has a matching CLI command. The command tree is::
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Annotated, Optional
 
 import typer
 
@@ -65,10 +65,10 @@ pdm_app.add_typer(views_app, name="views")
 
 @pdm_app.command("subscriptions")
 def subscriptions(
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Show fleet-wide subscription status."""
     _run_request(
@@ -88,9 +88,10 @@ def subscriptions(
 @cli_error_handler
 def tui(
     ctx: typer.Context,
-    mode: Optional[str] = typer.Argument(
-        None, help="Optional mode. Use 'mock' to run against the in-memory mock backend."
-    ),
+    mode: Annotated[
+        Optional[str],
+        typer.Argument(help="Optional mode. Use 'mock' to run against the in-memory mock backend."),
+    ] = None,
 ) -> None:
     """Launch the PDM Textual TUI."""
     bridge: ProxmoxSDKBridge | None = None

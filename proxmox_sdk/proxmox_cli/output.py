@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Any
 
@@ -17,18 +18,27 @@ except ImportError:
 
 from .exceptions import OutputError
 
+_CONTEXT_OPTIONS: ContextVar[dict[str, Any] | None] = ContextVar(
+    "proxmox_cli_context_options", default=None
+)
+
+
+def publish_context_options(ctx: Any) -> None:
+    """Expose the root command's global options to helpers for this invocation.
+
+    Typer 0.29 bundles a private copy of Click, so ``click.get_current_context()``
+    no longer sees Typer's context. The root callback publishes its options
+    dictionary here and resets it when the command context closes, so options
+    never leak into a later invocation in the same process.
+    """
+    token = _CONTEXT_OPTIONS.set(ctx.obj if isinstance(ctx.obj, dict) else None)
+    ctx.call_on_close(lambda: _CONTEXT_OPTIONS.reset(token))
+
 
 def get_context_options() -> dict[str, Any]:
-    """Return Typer/Click context options if running inside a command callback."""
-    try:
-        import click
-
-        ctx = click.get_current_context(silent=True)
-        if ctx and isinstance(ctx.obj, dict):
-            return ctx.obj
-    except Exception:
-        pass
-    return {}
+    """Return the global CLI options of the running command, or an empty dict."""
+    options = _CONTEXT_OPTIONS.get()
+    return options if options is not None else {}
 
 
 def resolve_output_format(

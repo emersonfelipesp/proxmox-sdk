@@ -17,7 +17,7 @@ Schema-driven Proxmox API toolkit Python package. Pre-generated 716-operation / 
 
 ## OpenTelemetry
 
-FastAPI 0.143.0 owns native HTTP traces, duration metrics, validation/error logs,
+FastAPI 0.168 owns native HTTP traces, duration metrics, validation/error logs,
 and WebSocket traces and logs in the main, PVE, PBS, and PDM applications. Native
 server export is opt-in through standard OTLP endpoints; there is no application
 collector default. Configure native providers and signal controls through the

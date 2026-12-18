@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Literal
 
 import typer
 
@@ -20,16 +20,13 @@ from ._common import build_backend_config
 @cli_error_handler
 def tui(
     ctx: typer.Context,
-    mode: Literal["mock"] | None = typer.Argument(
-        None,
-        help="Optional mode. Use 'mock' to run TUI against in-memory mock backend.",
-    ),
-    path: str = typer.Option(
-        "/nodes",
-        "--path",
-        "-p",
-        help="Initial API path to load in the TUI.",
-    ),
+    mode: Annotated[
+        Literal["mock"] | None,
+        typer.Argument(help="Optional mode. Use 'mock' to run TUI against in-memory mock backend."),
+    ] = None,
+    path: Annotated[
+        str, typer.Option("--path", "-p", help="Initial API path to load in the TUI.")
+    ] = "/nodes",
 ) -> None:
     """Launch interactive Proxmox TUI for resource navigation and management.
 

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Annotated, Any, Optional
 
 import typer
 
@@ -25,10 +25,10 @@ access_app.add_typer(access_tfa_app, name="tfa")
 
 @access_user_app.command("list")
 def user_list(
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List PDM users."""
     _run_request(
@@ -41,14 +41,14 @@ def user_list(
 
 @access_user_app.command("create")
 def user_create(
-    userid: str = typer.Argument(..., help="user@realm"),
-    comment: Optional[str] = typer.Option(None, "--comment"),
-    email: Optional[str] = typer.Option(None, "--email"),
-    enable: Optional[bool] = typer.Option(None, "--enable/--disable"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    userid: Annotated[str, typer.Argument(help="user@realm")],
+    comment: Annotated[Optional[str], typer.Option("--comment")] = None,
+    email: Annotated[Optional[str], typer.Option("--email")] = None,
+    enable: Annotated[Optional[bool], typer.Option("--enable/--disable")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Create a PDM user."""
     params: dict[str, Any] = {"userid": userid}
@@ -68,14 +68,14 @@ def user_create(
 
 @access_user_app.command("update")
 def user_update(
-    userid: str = typer.Argument(...),
-    comment: Optional[str] = typer.Option(None, "--comment"),
-    email: Optional[str] = typer.Option(None, "--email"),
-    enable: Optional[bool] = typer.Option(None, "--enable/--disable"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    userid: Annotated[str, typer.Argument()],
+    comment: Annotated[Optional[str], typer.Option("--comment")] = None,
+    email: Annotated[Optional[str], typer.Option("--email")] = None,
+    enable: Annotated[Optional[bool], typer.Option("--enable/--disable")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Update a PDM user."""
     params: dict[str, Any] = {}
@@ -95,11 +95,11 @@ def user_update(
 
 @access_user_app.command("delete")
 def user_delete(
-    userid: str = typer.Argument(...),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    userid: Annotated[str, typer.Argument()],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Delete a PDM user."""
     _run_request(
@@ -112,12 +112,12 @@ def user_delete(
 
 @access_user_app.command("passwd")
 def user_passwd(
-    userid: str = typer.Argument(...),
-    password: str = typer.Option(..., "--password", prompt=True, hide_input=True),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    userid: Annotated[str, typer.Argument()],
+    password: Annotated[str, typer.Option("--password", prompt=True, hide_input=True)],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Change the password of a PDM user."""
     _run_request(
@@ -130,10 +130,10 @@ def user_passwd(
 
 @access_acl_app.command("list")
 def acl_list(
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List ACL entries."""
     _run_request(
@@ -146,15 +146,15 @@ def acl_list(
 
 @access_acl_app.command("update")
 def acl_update(
-    path: str = typer.Option(..., "--path"),
-    roles: str = typer.Option(..., "--roles"),
-    users: Optional[str] = typer.Option(None, "--users"),
-    groups: Optional[str] = typer.Option(None, "--groups"),
-    propagate: Optional[bool] = typer.Option(None, "--propagate/--no-propagate"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    path: Annotated[str, typer.Option("--path")],
+    roles: Annotated[str, typer.Option("--roles")],
+    users: Annotated[Optional[str], typer.Option("--users")] = None,
+    groups: Annotated[Optional[str], typer.Option("--groups")] = None,
+    propagate: Annotated[Optional[bool], typer.Option("--propagate/--no-propagate")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Add or update an ACL entry."""
     params: dict[str, Any] = {"path": path, "roles": roles}
@@ -174,14 +174,14 @@ def acl_update(
 
 @access_acl_app.command("delete")
 def acl_delete(
-    path: str = typer.Option(..., "--path"),
-    roles: str = typer.Option(..., "--roles"),
-    users: Optional[str] = typer.Option(None, "--users"),
-    groups: Optional[str] = typer.Option(None, "--groups"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    path: Annotated[str, typer.Option("--path")],
+    roles: Annotated[str, typer.Option("--roles")],
+    users: Annotated[Optional[str], typer.Option("--users")] = None,
+    groups: Annotated[Optional[str], typer.Option("--groups")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Remove an ACL entry."""
     params: dict[str, Any] = {"path": path, "roles": roles, "delete": 1}
@@ -199,11 +199,11 @@ def acl_delete(
 
 @access_tfa_app.command("list")
 def tfa_list(
-    userid: str = typer.Argument(...),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    userid: Annotated[str, typer.Argument()],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List TFA factors for a user."""
     _run_request(
@@ -216,13 +216,13 @@ def tfa_list(
 
 @access_tfa_app.command("add")
 def tfa_add(
-    userid: str = typer.Argument(...),
-    type: str = typer.Option(..., "--type", help="totp, webauthn, recovery, …"),
-    description: Optional[str] = typer.Option(None, "--description"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    userid: Annotated[str, typer.Argument()],
+    type: Annotated[str, typer.Option("--type", help="totp, webauthn, recovery, …")],
+    description: Annotated[Optional[str], typer.Option("--description")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Add a TFA factor to a user."""
     params: dict[str, Any] = {"type": type}
@@ -238,12 +238,12 @@ def tfa_add(
 
 @access_tfa_app.command("delete")
 def tfa_delete(
-    userid: str = typer.Argument(...),
-    tfa_id: str = typer.Argument(...),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    userid: Annotated[str, typer.Argument()],
+    tfa_id: Annotated[str, typer.Argument()],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Remove a TFA factor."""
     _run_request(

@@ -177,7 +177,7 @@ See the [Quick Start Guide](https://emersonfelipesp.github.io/proxmox-sdk/quicks
 
 ### OpenTelemetry
 
-FastAPI 0.143.0 owns native HTTP traces, duration metrics, validation/error logs,
+FastAPI 0.168 owns native HTTP traces, duration metrics, validation/error logs,
 and WebSocket traces and logs in the main, PVE, PBS, and PDM applications. Server
 export is opt-in through `FASTAPI_OTEL_AUTO_CONFIGURE=true` together with
 `OTEL_EXPORTER_OTLP_ENDPOINT` or signal-specific endpoints. Explicit factory

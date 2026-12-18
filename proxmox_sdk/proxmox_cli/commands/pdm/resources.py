@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Annotated, Any, Optional
 
 import typer
 
@@ -16,11 +16,11 @@ views_app = typer.Typer(name="views", help="Custom cross-remote dashboards.", no
 
 @resources_app.command("list")
 def resources_list(
-    type: Optional[str] = typer.Option(None, "--type"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    type: Annotated[Optional[str], typer.Option("--type")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List global resources across every remote."""
     params: dict[str, Any] = {}
@@ -36,10 +36,10 @@ def resources_list(
 
 @resources_app.command("status")
 def resources_status(
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Show per-remote connectivity status."""
     _run_request(
@@ -57,10 +57,10 @@ def resources_status(
 
 @views_app.command("list")
 def views_list(
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List custom views."""
     _run_request(
@@ -73,11 +73,11 @@ def views_list(
 
 @views_app.command("get")
 def views_get(
-    view_id: str = typer.Argument(...),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    view_id: Annotated[str, typer.Argument()],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Show a custom view."""
     _run_request(
@@ -90,13 +90,13 @@ def views_get(
 
 @views_app.command("create")
 def views_create(
-    id: str = typer.Argument(...),
-    name: Optional[str] = typer.Option(None, "--name"),
-    comment: Optional[str] = typer.Option(None, "--comment"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    id: Annotated[str, typer.Argument()],
+    name: Annotated[Optional[str], typer.Option("--name")] = None,
+    comment: Annotated[Optional[str], typer.Option("--comment")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Create a custom view."""
     params: dict[str, Any] = {"id": id}
@@ -114,13 +114,13 @@ def views_create(
 
 @views_app.command("update")
 def views_update(
-    view_id: str = typer.Argument(...),
-    name: Optional[str] = typer.Option(None, "--name"),
-    comment: Optional[str] = typer.Option(None, "--comment"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    view_id: Annotated[str, typer.Argument()],
+    name: Annotated[Optional[str], typer.Option("--name")] = None,
+    comment: Annotated[Optional[str], typer.Option("--comment")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Update a custom view."""
     params: dict[str, Any] = {}
@@ -138,11 +138,11 @@ def views_update(
 
 @views_app.command("delete")
 def views_delete(
-    view_id: str = typer.Argument(...),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    view_id: Annotated[str, typer.Argument()],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Delete a custom view."""
     _run_request(

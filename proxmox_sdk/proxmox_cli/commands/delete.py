@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Optional
+from typing import Annotated, Optional
 
 import typer
 
@@ -19,21 +19,21 @@ logger = logging.getLogger(__name__)
 @app.command()
 @cli_error_handler
 def delete(
-    path: str = typer.Argument(..., help="API path to delete"),
-    force: bool = typer.Option(False, "--force", "-f", help="Force deletion without confirmation"),
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    path: Annotated[str, typer.Argument(help="API path to delete")],
+    force: Annotated[
+        bool, typer.Option("--force", "-f", help="Force deletion without confirmation")
+    ] = False,
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Delete resources from the Proxmox API.
 

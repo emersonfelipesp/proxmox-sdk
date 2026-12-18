@@ -23,7 +23,7 @@ description = "pvesh-like CLI for Proxmox API with multi-backend support, perfor
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "fastapi[standard]==0.143.0",
+    "fastapi[standard]>=0.168.3,<0.169",
     "pydantic>=2.13.3,<2.14.0",
     "pyyaml>=6.0",
     "aiohttp>=3.14.0",
@@ -38,7 +38,7 @@ ssh = [
     "openssh-wrapper>=0.4",
 ]
 cli = [
-    "typer[all]>=0.12.3",
+    "typer>=0.29.5",
     "rich>=13.0.0",
     "textual>=0.79.1",
     "pyyaml>=6.0",
@@ -51,7 +51,7 @@ otel = [
 all = [
     "paramiko>=5.0.0",
     "openssh-wrapper>=0.4",
-    "typer[all]>=0.12.3",
+    "typer>=0.29.5",
     "rich>=13.0.0",
     "textual>=0.79.1",
     "pyyaml>=6.0",

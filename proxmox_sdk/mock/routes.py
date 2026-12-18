@@ -7,7 +7,7 @@ import os
 from copy import deepcopy
 from dataclasses import dataclass
 from types import ModuleType
-from typing import Any, Callable
+from typing import Annotated, Any, Callable
 
 from fastapi import APIRouter, Body, FastAPI, HTTPException, Path, Query, Request
 
@@ -848,8 +848,7 @@ def _build_generated_endpoint(
                 inspect.Parameter(
                     python_name,
                     inspect.Parameter.KEYWORD_ONLY,
-                    annotation=annotation,
-                    default=Path(..., description=description),
+                    annotation=Annotated[annotation, Path(description=description)],
                 )
             )
             used_parameter_names.add(python_name)
@@ -863,8 +862,8 @@ def _build_generated_endpoint(
                 inspect.Parameter(
                     python_name,
                     inspect.Parameter.KEYWORD_ONLY,
-                    annotation=annotation,
-                    default=Query(... if required else None, description=description, alias=alias),
+                    annotation=Annotated[annotation, Query(description=description, alias=alias)],
+                    default=inspect.Parameter.empty if required else None,
                 )
             )
             used_parameter_names.add(python_name)
@@ -875,8 +874,7 @@ def _build_generated_endpoint(
             inspect.Parameter(
                 "request_body",
                 inspect.Parameter.KEYWORD_ONLY,
-                annotation=annotation,
-                default=Body(...),
+                annotation=Annotated[annotation, Body()],
             )
         )
 

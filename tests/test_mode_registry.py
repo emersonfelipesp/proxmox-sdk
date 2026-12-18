@@ -96,3 +96,69 @@ def test_unknown_mode_in_main_falls_through_silently() -> None:
     )
 
     assert route_info == {}
+
+
+def _valid_real_config() -> ProxmoxConfig:
+    return ProxmoxConfig(
+        api_mode="real",
+        api_url="https" + "://pve.invalid:8006",
+        token_id="root@pam!ci",
+        token_secret="00000000-0000-0000-0000-000000000000",
+        username=None,
+        password=None,
+        verify_ssl=True,
+        service="PVE",
+        backend="https",
+    )
+
+
+def test_real_mode_registrar_builds_and_runs_startup_version_check(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Real-mode registration must build on current FastAPI and run its startup check once."""
+    from proxmox_sdk.proxmox.client import ProxmoxClient
+
+    calls: list[str] = []
+
+    async def fake_get(self: Any, path: str, *args: Any, **kwargs: Any) -> dict[str, str]:
+        calls.append(path)
+        return {"version": "9.3.0"}
+
+    monkeypatch.setattr(ProxmoxClient, "get", fake_get)
+    app = FastAPI()
+    info = MODE_REGISTRARS["real"](
+        app, _valid_real_config(), version_tag="latest", openapi_document=None
+    )
+    assert info["route_count"] > 0
+    assert calls == []
+
+    with TestClient(app):
+        pass
+
+    assert calls == ["/api2/json/version"]
+
+
+def test_create_app_real_mode_runs_startup_version_check(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The shipped application factory must build in real mode and run its startup check."""
+    from proxmox_sdk.main import create_app
+    from proxmox_sdk.proxmox.client import ProxmoxClient
+
+    calls: list[str] = []
+
+    async def fake_get(self: Any, path: str, *args: Any, **kwargs: Any) -> dict[str, str]:
+        calls.append(path)
+        return {"version": "9.3.0"}
+
+    monkeypatch.setattr(ProxmoxClient, "get", fake_get)
+    monkeypatch.setenv("PROXMOX_API_MODE", "real")
+    monkeypatch.setenv("PROXMOX_API_URL", "https" + "://pve.invalid:8006")
+    monkeypatch.setenv("PROXMOX_API_TOKEN_ID", "root@pam!ci")
+    monkeypatch.setenv("PROXMOX_API_TOKEN_SECRET", "00000000-0000-0000-0000-000000000000")
+
+    app = create_app()
+    assert calls == []
+    with TestClient(app):
+        pass
+    assert calls == ["/api2/json/version"]

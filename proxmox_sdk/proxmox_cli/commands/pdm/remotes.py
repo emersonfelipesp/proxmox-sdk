@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Annotated, Any, Optional
 
 import typer
 
@@ -18,10 +18,10 @@ remote_app = typer.Typer(name="remote", help="Manage PDM remotes.", no_args_is_h
 
 @remote_app.command("list")
 def remote_list(
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List registered PDM remotes."""
     _run_request(
@@ -34,11 +34,11 @@ def remote_list(
 
 @remote_app.command("version")
 def remote_version(
-    remote: str = typer.Argument(..., help="Remote id."),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument(help="Remote id.")],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Query the version of a registered remote."""
     _run_request(
@@ -51,15 +51,15 @@ def remote_version(
 
 @remote_app.command("add")
 def remote_add(
-    id: str = typer.Argument(..., help="Remote id."),
-    type: str = typer.Option(..., "--type", "-t", help="Remote type (pve or pbs)."),
-    authid: Optional[str] = typer.Option(None, "--authid"),
-    token: Optional[str] = typer.Option(None, "--token"),
-    fingerprint: Optional[str] = typer.Option(None, "--fingerprint"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    id: Annotated[str, typer.Argument(help="Remote id.")],
+    type: Annotated[str, typer.Option("--type", "-t", help="Remote type (pve or pbs).")],
+    authid: Annotated[Optional[str], typer.Option("--authid")] = None,
+    token: Annotated[Optional[str], typer.Option("--token")] = None,
+    fingerprint: Annotated[Optional[str], typer.Option("--fingerprint")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Register a new PVE or PBS remote with PDM."""
     params: dict[str, Any] = {"id": id, "type": type}
@@ -79,14 +79,14 @@ def remote_add(
 
 @remote_app.command("update")
 def remote_update(
-    remote: str = typer.Argument(..., help="Remote id."),
-    token: Optional[str] = typer.Option(None, "--token"),
-    fingerprint: Optional[str] = typer.Option(None, "--fingerprint"),
-    authid: Optional[str] = typer.Option(None, "--authid"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument(help="Remote id.")],
+    token: Annotated[Optional[str], typer.Option("--token")] = None,
+    fingerprint: Annotated[Optional[str], typer.Option("--fingerprint")] = None,
+    authid: Annotated[Optional[str], typer.Option("--authid")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Update a registered remote."""
     params: dict[str, Any] = {}
@@ -106,11 +106,11 @@ def remote_update(
 
 @remote_app.command("remove")
 def remote_remove(
-    remote: str = typer.Argument(..., help="Remote id."),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument(help="Remote id.")],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Unregister a remote."""
     _run_request(

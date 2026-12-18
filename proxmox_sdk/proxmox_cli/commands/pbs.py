@@ -9,7 +9,7 @@ in-app view switching back to PVE/Ceph/PDM.
 from __future__ import annotations
 
 import logging
-from typing import Optional
+from typing import Annotated, Optional
 
 import typer
 
@@ -34,15 +34,13 @@ app.add_typer(pbs_app, name="pbs")
 @cli_error_handler
 def tui(
     ctx: typer.Context,
-    mode: Optional[str] = typer.Argument(
-        None, help="Optional mode. Use 'mock' to run against the in-memory mock backend."
-    ),
-    path: str = typer.Option(
-        "/admin/datastore",
-        "--path",
-        "-p",
-        help="Initial API path to load (must be a PBS path).",
-    ),
+    mode: Annotated[
+        Optional[str],
+        typer.Argument(help="Optional mode. Use 'mock' to run against the in-memory mock backend."),
+    ] = None,
+    path: Annotated[
+        str, typer.Option("--path", "-p", help="Initial API path to load (must be a PBS path).")
+    ] = "/admin/datastore",
 ) -> None:
     """Launch the PBS Textual TUI."""
     bridge: ProxmoxSDKBridge | None = None

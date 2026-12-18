@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import inspect
 import logging
-from typing import Any, Callable
+from typing import Annotated, Any, Callable
 
 from fastapi import APIRouter, Body, FastAPI, HTTPException, Path, Query, Request
 
@@ -123,8 +123,7 @@ def _build_generated_endpoint(
                 inspect.Parameter(
                     python_name,
                     inspect.Parameter.KEYWORD_ONLY,
-                    annotation=annotation,
-                    default=Path(..., description=description),
+                    annotation=Annotated[annotation, Path(description=description)],
                 )
             )
             used_names.add(python_name)
@@ -136,8 +135,8 @@ def _build_generated_endpoint(
                 inspect.Parameter(
                     python_name,
                     inspect.Parameter.KEYWORD_ONLY,
-                    annotation=annotation,
-                    default=Query(... if required else None, description=description, alias=alias),
+                    annotation=Annotated[annotation, Query(description=description, alias=alias)],
+                    default=inspect.Parameter.empty if required else None,
                 )
             )
             used_names.add(python_name)
@@ -149,8 +148,7 @@ def _build_generated_endpoint(
             inspect.Parameter(
                 "request_body",
                 inspect.Parameter.KEYWORD_ONLY,
-                annotation=annotation,
-                default=Body(...),
+                annotation=Annotated[annotation, Body()],
             )
         )
 
@@ -379,7 +377,10 @@ def _add_node_version_check(
                 exc,
             )
 
-    app.add_event_handler("startup", _check_node_version)
+    # FastAPI 0.168 removed ``add_event_handler``. This helper runs after the
+    # application is constructed, so a lifespan dependency cannot be declared
+    # on it; the router's startup list is the supported post-construction hook.
+    app.router.on_startup.append(_check_node_version)
 
 
 def register_generated_proxmox_real_routes(

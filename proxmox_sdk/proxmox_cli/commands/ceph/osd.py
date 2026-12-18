@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Annotated, Any, Optional
 
 import typer
 
@@ -10,11 +10,11 @@ from ._common import _run_get
 
 
 def osds(
-    node: str = typer.Argument(..., help="Proxmox node name."),
-    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format."),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    node: Annotated[str, typer.Argument(help="Proxmox node name.")],
+    output: Annotated[Optional[str], typer.Option("--output", "-o", help="Output format.")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List Ceph OSDs on a node."""
     _run_get(
@@ -28,12 +28,12 @@ def osds(
 
 
 def osd(
-    node: str = typer.Argument(..., help="Proxmox node name."),
-    osdid: str = typer.Argument(..., help="OSD id (numeric)."),
-    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format."),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    node: Annotated[str, typer.Argument(help="Proxmox node name.")],
+    osdid: Annotated[str, typer.Argument(help="OSD id (numeric).")],
+    output: Annotated[Optional[str], typer.Option("--output", "-o", help="Output format.")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Show a single Ceph OSD on a node."""
     _run_get(
@@ -47,11 +47,11 @@ def osd(
 
 
 def rules(
-    node: str = typer.Argument(..., help="Proxmox node name."),
-    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format."),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    node: Annotated[str, typer.Argument(help="Proxmox node name.")],
+    output: Annotated[Optional[str], typer.Option("--output", "-o", help="Output format.")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List CRUSH rules on a node."""
     _run_get(
@@ -65,13 +65,17 @@ def rules(
 
 
 def log_cmd(
-    node: str = typer.Argument(..., help="Proxmox node name."),
-    limit: Optional[int] = typer.Option(None, "--limit", "-l", help="Max log lines to return."),
-    start: Optional[int] = typer.Option(None, "--start", help="Starting offset (0-based)."),
-    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format."),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    node: Annotated[str, typer.Argument(help="Proxmox node name.")],
+    limit: Annotated[
+        Optional[int], typer.Option("--limit", "-l", help="Max log lines to return.")
+    ] = None,
+    start: Annotated[
+        Optional[int], typer.Option("--start", help="Starting offset (0-based).")
+    ] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o", help="Output format.")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Show recent Ceph log lines on a node."""
     params: dict[str, Any] = {}

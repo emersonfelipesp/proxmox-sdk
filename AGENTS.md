@@ -29,6 +29,35 @@ release statements as historical records when these current inventories move.
 6. **318 operations / 246 paths** - Pre-generated Proxmox Datacenter Manager (PDM) API with full OpenAPI schema
 7. **Rate limiting** - Built-in protection via SlowAPI
 
+## Framework Conventions
+
+- **Dependency ranges.** `fastapi[standard]>=0.168.3,<0.169` and `typer>=0.29.5`.
+  The FastAPI range is a compatible range, not an exact pin, so downstream
+  services (proxbox-api) can resolve their own FastAPI patch release. Typer
+  0.29 has no `[all]` extra; `rich` is a direct dependency.
+- **`Annotated` parameters.** Every Typer `Option`/`Argument` and every FastAPI
+  `Query`/`Path`/`Body`/`Depends` marker lives inside `Annotated[...]`; the
+  Python default is the CLI or HTTP default, and a parameter without a default
+  is required. Do not reintroduce `= typer.Option(...)` or `= Query(...)`. The
+  generated real and mock route builders attach markers through
+  `inspect.Parameter(annotation=Annotated[...])`.
+- **Typer bundles its own Click.** Never import `click` to inspect a Typer
+  command tree or context: `click.get_current_context()` cannot see a Typer
+  context, and Typer groups are `typer.core.TyperGroup`, not `click.Group`.
+  Helpers read the root callback's global options through
+  `output.get_context_options()`; the root callback publishes them with
+  `output.publish_context_options(ctx)`, which resets them when the command
+  context closes so options never leak into a later invocation in the same
+  process.
+- **Typer input validation is Pydantic.** Integer options accept whole-number
+  strings such as `--limit 2.0` (parsed as `2`); `2.5` and non-numeric values
+  still exit with code 2. Error wording comes from Pydantic.
+- **No `add_event_handler`.** FastAPI 0.168 removed it. Real-mode routes
+  register their advisory node-version check after the application is built,
+  so they append to `app.router.on_startup`. Prefer a lifespan dependency
+  (`Depends(..., scope="lifespan")`) for new startup work declared when the
+  application is constructed.
+
 ## Package Structure
 
 ```
@@ -417,7 +446,7 @@ failure, but it never rebuilds or deletes a released artifact.
 
 ### OpenTelemetry
 
-FastAPI 0.143.0 owns native HTTP traces, duration metrics, validation/error logs,
+FastAPI 0.168 owns native HTTP traces, duration metrics, validation/error logs,
 and WebSocket traces and logs in the main, PVE, PBS, and PDM applications. Server
 export is opt-in through `FASTAPI_OTEL_AUTO_CONFIGURE=true` together with
 `OTEL_EXPORTER_OTLP_ENDPOINT` or signal-specific endpoints. Explicit factory

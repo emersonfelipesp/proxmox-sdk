@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Annotated
+
 import typer
 
 from proxmox_sdk.proxmox_cli.app import app
@@ -116,7 +118,9 @@ _proxmox
 
 
 @app.command()
-def completion_install(shell: str = typer.Option("bash", help="Shell type (bash or zsh)")) -> None:
+def completion_install(
+    shell: Annotated[str, typer.Option(help="Shell type (bash or zsh)")] = "bash",
+) -> None:
     """Install shell completion for proxmox CLI.
 
     Examples:

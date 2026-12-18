@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass, field
 from statistics import mean, median
-from typing import Any, Callable, Optional
+from typing import Annotated, Any, Callable, Optional
 
 import typer
 
@@ -98,22 +98,20 @@ class Benchmark:
 
 @app.command()
 def benchmark(
-    iterations: int = typer.Option(5, help="Number of iterations to run"),
-    path: str = typer.Option("/nodes", help="API path to benchmark"),
-    backend: Optional[str] = typer.Option(None, help="Backend to use"),
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    iterations: Annotated[int, typer.Option(help="Number of iterations to run")] = 5,
+    path: Annotated[str, typer.Option(help="API path to benchmark")] = "/nodes",
+    backend: Annotated[Optional[str], typer.Option(help="Backend to use")] = None,
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Benchmark API performance.
 
@@ -164,21 +162,19 @@ def benchmark(
 
 @app.command()
 def perf_test(
-    operation: str = typer.Argument("get", help="Operation type (get/create/list)"),
-    iterations: int = typer.Option(10, help="Number of iterations"),
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    operation: Annotated[str, typer.Argument(help="Operation type (get/create/list)")] = "get",
+    iterations: Annotated[int, typer.Option(help="Number of iterations")] = 10,
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Run performance tests.
 

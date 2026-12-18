@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
+from typing import Annotated, Optional
 from urllib.parse import urlsplit
 
 import typer
@@ -60,22 +60,24 @@ def _parse_endpoint_url(endpoint_url: str) -> tuple[str, int]:
 
 @app.command("init")
 def init_config(
-    profile: str = typer.Option("default", "--profile", "-p", help="Profile name to create"),
-    service: str = typer.Option("PVE", "--service", help="Service type (PVE/PMG/PBS)"),
-    force: bool = typer.Option(False, "--force", "-f", help="Overwrite profile without prompt"),
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    profile: Annotated[
+        str, typer.Option("--profile", "-p", help="Profile name to create")
+    ] = "default",
+    service: Annotated[str, typer.Option("--service", help="Service type (PVE/PMG/PBS)")] = "PVE",
+    force: Annotated[
+        bool, typer.Option("--force", "-f", help="Overwrite profile without prompt")
+    ] = False,
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Initialize CLI config for production and mock TUI usage.
 
@@ -192,19 +194,17 @@ def init_config(
 
 @app.command()
 def config_list(
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """List all available configuration profiles.
 
@@ -240,20 +240,18 @@ def config_list(
 
 @app.command()
 def config_show(
-    profile: str = typer.Argument("default", help="Profile name"),
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    profile: Annotated[str, typer.Argument(help="Profile name")] = "default",
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Show configuration for a specific profile.
 
@@ -291,27 +289,26 @@ def config_show(
 
 @app.command()
 def config_add(
-    name: str = typer.Argument(..., help="Profile name"),
-    backend: str = typer.Option("https", help="Backend type"),
-    host: str = typer.Option(..., prompt=True, help="Host address"),
-    port: int = typer.Option(8006, help="Port number"),
-    user: Optional[str] = typer.Option(None, help="Username"),
-    token_name: Optional[str] = typer.Option(None, help="Token name"),
-    token_value: Optional[str] = typer.Option(None, help="Token value"),
-    service: str = typer.Option("PVE", help="Service type (PVE/PMG/PBS)"),
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    name: Annotated[str, typer.Argument(help="Profile name")],
+    backend: Annotated[str, typer.Option(help="Backend type")] = "https",
+    *,
+    host: Annotated[str, typer.Option(prompt=True, help="Host address")],
+    port: Annotated[int, typer.Option(help="Port number")] = 8006,
+    user: Annotated[Optional[str], typer.Option(help="Username")] = None,
+    token_name: Annotated[Optional[str], typer.Option(help="Token name")] = None,
+    token_value: Annotated[Optional[str], typer.Option(help="Token value")] = None,
+    service: Annotated[str, typer.Option(help="Service type (PVE/PMG/PBS)")] = "PVE",
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Add a new configuration profile.
 
@@ -356,21 +353,19 @@ def config_add(
 
 @app.command()
 def config_remove(
-    name: str = typer.Argument(..., help="Profile name"),
-    force: bool = typer.Option(False, "--force", "-f", help="Skip confirmation"),
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    name: Annotated[str, typer.Argument(help="Profile name")],
+    force: Annotated[bool, typer.Option("--force", "-f", help="Skip confirmation")] = False,
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Remove a configuration profile.
 
@@ -399,20 +394,18 @@ def config_remove(
 
 @app.command()
 def config_set_default(
-    name: str = typer.Argument(..., help="Profile name to set as default"),
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    name: Annotated[str, typer.Argument(help="Profile name to set as default")],
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Set the default profile.
 

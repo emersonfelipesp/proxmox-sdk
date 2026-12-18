@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Annotated, Any, Optional
 
 import typer
 
@@ -29,11 +29,11 @@ pbs_app.add_typer(pbs_tasks_app, name="tasks")
 
 @pbs_datastore_app.command("list")
 def pbs_datastore_list(
-    remote: str = typer.Argument(...),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument()],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List PBS datastores on a remote."""
     _run_request(
@@ -46,14 +46,14 @@ def pbs_datastore_list(
 
 @pbs_datastore_app.command("rrddata")
 def pbs_datastore_rrddata(
-    remote: str = typer.Argument(...),
-    store: str = typer.Argument(...),
-    timeframe: str = typer.Option("hour", "--timeframe"),
-    cf: Optional[str] = typer.Option(None, "--cf"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument()],
+    store: Annotated[str, typer.Argument()],
+    timeframe: Annotated[str, typer.Option("--timeframe")] = "hour",
+    cf: Annotated[Optional[str], typer.Option("--cf")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Fetch RRD samples for a PBS datastore."""
     params: dict[str, Any] = {"timeframe": timeframe}
@@ -69,13 +69,13 @@ def pbs_datastore_rrddata(
 
 @pbs_snapshot_app.command("list")
 def pbs_snapshot_list(
-    remote: str = typer.Argument(...),
-    store: str = typer.Argument(...),
-    namespace: Optional[str] = typer.Option(None, "--namespace", "--ns"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument()],
+    store: Annotated[str, typer.Argument()],
+    namespace: Annotated[Optional[str], typer.Option("--namespace", "--ns")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List snapshots in a PBS datastore."""
     params: dict[str, Any] = {}
@@ -91,13 +91,13 @@ def pbs_snapshot_list(
 
 @pbs_node_app.command("rrddata")
 def pbs_node_rrddata(
-    remote: str = typer.Argument(...),
-    timeframe: str = typer.Option("hour", "--timeframe"),
-    cf: Optional[str] = typer.Option(None, "--cf"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument()],
+    timeframe: Annotated[str, typer.Option("--timeframe")] = "hour",
+    cf: Annotated[Optional[str], typer.Option("--cf")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Fetch RRD samples for the PBS node."""
     params: dict[str, Any] = {"timeframe": timeframe}
@@ -113,11 +113,11 @@ def pbs_node_rrddata(
 
 @pbs_tasks_app.command("list")
 def pbs_tasks_list(
-    remote: str = typer.Argument(...),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument()],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List tasks on a PBS remote."""
     _run_request(
@@ -130,12 +130,12 @@ def pbs_tasks_list(
 
 @pbs_tasks_app.command("status")
 def pbs_tasks_status(
-    remote: str = typer.Argument(...),
-    upid: str = typer.Argument(...),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument()],
+    upid: Annotated[str, typer.Argument()],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Show the status of a PBS task."""
     _run_request(

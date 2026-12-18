@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Annotated
 
 import typer
 
@@ -16,27 +17,30 @@ docs_app = typer.Typer(
 
 @docs_app.command("generate-capture")
 def docs_generate_capture(
-    output: Path | None = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Markdown output path (default: <repo>/docs/generated/proxmox-command-capture.md).",
-    ),
-    raw_dir: Path | None = typer.Option(
-        None,
-        "--raw-dir",
-        help="JSON artifact directory (default: <repo>/docs/generated/raw).",
-    ),
-    max_lines: int = typer.Option(
-        200,
-        "--max-lines",
-        help="Max lines per output block in the generated Markdown.",
-    ),
-    max_chars: int = typer.Option(
-        120_000,
-        "--max-chars",
-        help="Max characters per output block in the generated Markdown.",
-    ),
+    output: Annotated[
+        Path | None,
+        typer.Option(
+            "--output",
+            "-o",
+            help="Markdown output path (default: <repo>/docs/generated/proxmox-command-capture.md).",
+        ),
+    ] = None,
+    raw_dir: Annotated[
+        Path | None,
+        typer.Option(
+            "--raw-dir", help="JSON artifact directory (default: <repo>/docs/generated/raw)."
+        ),
+    ] = None,
+    max_lines: Annotated[
+        int,
+        typer.Option("--max-lines", help="Max lines per output block in the generated Markdown."),
+    ] = 200,
+    max_chars: Annotated[
+        int,
+        typer.Option(
+            "--max-chars", help="Max characters per output block in the generated Markdown."
+        ),
+    ] = 120_000,
 ) -> None:
     """Capture proxmox CLI command input/output recursively from the command tree."""
     try:

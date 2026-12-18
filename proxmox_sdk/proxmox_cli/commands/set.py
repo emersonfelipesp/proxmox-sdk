@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Optional
+from typing import Annotated, Optional
 
 import typer
 
@@ -19,32 +19,25 @@ logger = logging.getLogger(__name__)
 @app.command()
 @cli_error_handler
 def set_cmd(
-    path: str = typer.Argument(..., help="API path to update"),
-    data: Optional[list[str]] = typer.Option(
-        None,
-        "-d",
-        "--data",
-        help="Data parameter (key=value, can be repeated)",
-    ),
-    json_file: Optional[str] = typer.Option(
-        None,
-        "-f",
-        "--json-file",
-        help="JSON file with parameters",
-    ),
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    path: Annotated[str, typer.Argument(help="API path to update")],
+    data: Annotated[
+        Optional[list[str]],
+        typer.Option("-d", "--data", help="Data parameter (key=value, can be repeated)"),
+    ] = None,
+    json_file: Annotated[
+        Optional[str], typer.Option("-f", "--json-file", help="JSON file with parameters")
+    ] = None,
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Update (PUT/PATCH) resources in the Proxmox API.
 

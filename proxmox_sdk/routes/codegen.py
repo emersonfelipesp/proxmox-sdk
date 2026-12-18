@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import os
 from pathlib import Path
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import PlainTextResponse
@@ -26,7 +27,7 @@ security = HTTPBearer(auto_error=False)
 
 
 def verify_codegen_auth(
-    credentials: HTTPAuthorizationCredentials | None = Depends(security),
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(security)],
 ) -> None:
     """Verify that the request is authorized to perform codegen operations."""
     api_key = os.environ.get("CODEGEN_API_KEY")
@@ -52,42 +53,36 @@ router = APIRouter(dependencies=[Depends(verify_codegen_auth)])
 @limiter.limit("1/hour")
 async def generate_viewer_codegen_artifacts(
     request: Request,
-    persist: bool = Query(
-        default=True,
-        description="Persist generated artifacts under proxmox_sdk/generated/proxmox.",
-    ),
-    workers: int = Query(
-        default=10,
-        ge=1,
-        le=32,
-        description="Async worker count for parallel endpoint capture.",
-    ),
-    retry_count: int = Query(
-        default=2,
-        ge=0,
-        le=10,
-        description="Retry attempts per endpoint for transient Playwright failures.",
-    ),
-    retry_backoff: float = Query(
-        default=0.35,
-        ge=0.0,
-        le=5.0,
-        description="Base exponential backoff seconds between retries.",
-    ),
-    checkpoint_every: int = Query(
-        default=50,
-        ge=1,
-        le=500,
-        description="Write crawl checkpoint after this many processed endpoints.",
-    ),
-    source_url: str = Query(
-        default="https://pve.proxmox.com/pve-docs/apidoc.html",
-        description="Proxmox API viewer URL to crawl.",
-    ),
-    version_tag: str = Query(
-        default=LATEST_VERSION_TAG,
-        description="Version tag used for generated artifacts subdirectory.",
-    ),
+    persist: Annotated[
+        bool, Query(description="Persist generated artifacts under proxmox_sdk/generated/proxmox.")
+    ] = True,
+    workers: Annotated[
+        int, Query(ge=1, le=32, description="Async worker count for parallel endpoint capture.")
+    ] = 10,
+    retry_count: Annotated[
+        int,
+        Query(
+            ge=0,
+            le=10,
+            description="Retry attempts per endpoint for transient Playwright failures.",
+        ),
+    ] = 2,
+    retry_backoff: Annotated[
+        float,
+        Query(ge=0.0, le=5.0, description="Base exponential backoff seconds between retries."),
+    ] = 0.35,
+    checkpoint_every: Annotated[
+        int,
+        Query(
+            ge=1, le=500, description="Write crawl checkpoint after this many processed endpoints."
+        ),
+    ] = 50,
+    source_url: Annotated[
+        str, Query(description="Proxmox API viewer URL to crawl.")
+    ] = "https://pve.proxmox.com/pve-docs/apidoc.html",
+    version_tag: Annotated[
+        str, Query(description="Version tag used for generated artifacts subdirectory.")
+    ] = LATEST_VERSION_TAG,
 ) -> dict[str, object]:
     """Run Proxmox API Viewer to OpenAPI and Pydantic generation pipeline."""
     audit_logger.info(
@@ -156,20 +151,16 @@ async def generate_viewer_codegen_artifacts(
 @limiter.limit("5/hour")
 async def proxmox_viewer_openapi(
     request: Request,
-    regenerate: bool = Query(
-        default=False,
-        description="Regenerate from upstream viewer before returning OpenAPI output.",
-    ),
-    workers: int = Query(
-        default=10,
-        ge=1,
-        le=32,
-        description="Async worker count used when regeneration is requested.",
-    ),
-    version_tag: str = Query(
-        default=LATEST_VERSION_TAG,
-        description="Generated artifact version tag to load.",
-    ),
+    regenerate: Annotated[
+        bool, Query(description="Regenerate from upstream viewer before returning OpenAPI output.")
+    ] = False,
+    workers: Annotated[
+        int,
+        Query(ge=1, le=32, description="Async worker count used when regeneration is requested."),
+    ] = 10,
+    version_tag: Annotated[
+        str, Query(description="Generated artifact version tag to load.")
+    ] = LATEST_VERSION_TAG,
 ) -> dict[str, object]:
     """Return generated OpenAPI schema for Proxmox API viewer endpoints."""
     from proxmox_sdk.schema import load_proxmox_generated_openapi
@@ -197,14 +188,12 @@ async def proxmox_viewer_openapi(
 @limiter.limit("5/hour")
 async def proxmox_viewer_pydantic_models(
     request: Request,
-    regenerate: bool = Query(
-        default=False,
-        description="Regenerate from upstream viewer before returning model source.",
-    ),
-    version_tag: str = Query(
-        default=LATEST_VERSION_TAG,
-        description="Generated artifact version tag to load.",
-    ),
+    regenerate: Annotated[
+        bool, Query(description="Regenerate from upstream viewer before returning model source.")
+    ] = False,
+    version_tag: Annotated[
+        str, Query(description="Generated artifact version tag to load.")
+    ] = LATEST_VERSION_TAG,
 ) -> str:
     """Return generated Pydantic v2 models source code for Proxmox API endpoints."""
     from proxmox_sdk.schema import load_pydantic_models

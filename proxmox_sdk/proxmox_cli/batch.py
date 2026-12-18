@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Optional
+from typing import Annotated, Any, Optional
 
 import typer
 
@@ -21,23 +21,21 @@ from proxmox_sdk.proxmox_cli.sdk_bridge import ProxmoxSDKBridge
 
 @app.command()
 def batch(
-    file: str = typer.Argument(..., help="JSON file with batch operations"),
-    dry_run: bool = typer.Option(False, help="Show what would be executed"),
-    continue_on_error: bool = typer.Option(False, help="Continue if operation fails"),
-    backend: Optional[str] = typer.Option(None, help="Backend to use"),
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    file: Annotated[str, typer.Argument(help="JSON file with batch operations")],
+    dry_run: Annotated[bool, typer.Option(help="Show what would be executed")] = False,
+    continue_on_error: Annotated[bool, typer.Option(help="Continue if operation fails")] = False,
+    backend: Annotated[Optional[str], typer.Option(help="Backend to use")] = None,
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Execute batch operations from a JSON file.
 

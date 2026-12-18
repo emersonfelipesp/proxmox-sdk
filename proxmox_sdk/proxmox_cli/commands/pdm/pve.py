@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Annotated, Any, Optional
 
 import typer
 
@@ -30,11 +30,11 @@ def _register_guest_commands(group: typer.Typer, kind: str) -> None:
 
     @group.command("list")
     def _list(
-        remote: str = typer.Argument(..., help="Remote id."),
-        output: Optional[str] = typer.Option(None, "--output", "-o"),
-        json_output: bool = typer.Option(False, "--json"),
-        yaml_output: bool = typer.Option(False, "--yaml"),
-        markdown_output: bool = typer.Option(False, "--markdown"),
+        remote: Annotated[str, typer.Argument(help="Remote id.")],
+        output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+        json_output: Annotated[bool, typer.Option("--json")] = False,
+        yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+        markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
     ) -> None:
         """List guests on the remote."""
         _run_request(
@@ -46,12 +46,12 @@ def _register_guest_commands(group: typer.Typer, kind: str) -> None:
 
     @group.command("config")
     def _config(
-        remote: str = typer.Argument(...),
-        vmid: int = typer.Argument(...),
-        output: Optional[str] = typer.Option(None, "--output", "-o"),
-        json_output: bool = typer.Option(False, "--json"),
-        yaml_output: bool = typer.Option(False, "--yaml"),
-        markdown_output: bool = typer.Option(False, "--markdown"),
+        remote: Annotated[str, typer.Argument()],
+        vmid: Annotated[int, typer.Argument()],
+        output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+        json_output: Annotated[bool, typer.Option("--json")] = False,
+        yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+        markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
     ) -> None:
         """Show a guest configuration."""
         _run_request(
@@ -63,12 +63,12 @@ def _register_guest_commands(group: typer.Typer, kind: str) -> None:
 
     @group.command("start")
     def _start(
-        remote: str = typer.Argument(...),
-        vmid: int = typer.Argument(...),
-        output: Optional[str] = typer.Option(None, "--output", "-o"),
-        json_output: bool = typer.Option(False, "--json"),
-        yaml_output: bool = typer.Option(False, "--yaml"),
-        markdown_output: bool = typer.Option(False, "--markdown"),
+        remote: Annotated[str, typer.Argument()],
+        vmid: Annotated[int, typer.Argument()],
+        output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+        json_output: Annotated[bool, typer.Option("--json")] = False,
+        yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+        markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
     ) -> None:
         """Start the guest."""
         _run_request(
@@ -80,12 +80,12 @@ def _register_guest_commands(group: typer.Typer, kind: str) -> None:
 
     @group.command("stop")
     def _stop(
-        remote: str = typer.Argument(...),
-        vmid: int = typer.Argument(...),
-        output: Optional[str] = typer.Option(None, "--output", "-o"),
-        json_output: bool = typer.Option(False, "--json"),
-        yaml_output: bool = typer.Option(False, "--yaml"),
-        markdown_output: bool = typer.Option(False, "--markdown"),
+        remote: Annotated[str, typer.Argument()],
+        vmid: Annotated[int, typer.Argument()],
+        output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+        json_output: Annotated[bool, typer.Option("--json")] = False,
+        yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+        markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
     ) -> None:
         """Force-stop the guest."""
         _run_request(
@@ -97,12 +97,12 @@ def _register_guest_commands(group: typer.Typer, kind: str) -> None:
 
     @group.command("shutdown")
     def _shutdown(
-        remote: str = typer.Argument(...),
-        vmid: int = typer.Argument(...),
-        output: Optional[str] = typer.Option(None, "--output", "-o"),
-        json_output: bool = typer.Option(False, "--json"),
-        yaml_output: bool = typer.Option(False, "--yaml"),
-        markdown_output: bool = typer.Option(False, "--markdown"),
+        remote: Annotated[str, typer.Argument()],
+        vmid: Annotated[int, typer.Argument()],
+        output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+        json_output: Annotated[bool, typer.Option("--json")] = False,
+        yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+        markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
     ) -> None:
         """Gracefully shut down the guest."""
         _run_request(
@@ -114,14 +114,14 @@ def _register_guest_commands(group: typer.Typer, kind: str) -> None:
 
     @group.command("migrate")
     def _migrate(
-        remote: str = typer.Argument(...),
-        vmid: int = typer.Argument(...),
-        target: str = typer.Option(..., "--target", help="Target node name."),
-        online: bool = typer.Option(False, "--online"),
-        output: Optional[str] = typer.Option(None, "--output", "-o"),
-        json_output: bool = typer.Option(False, "--json"),
-        yaml_output: bool = typer.Option(False, "--yaml"),
-        markdown_output: bool = typer.Option(False, "--markdown"),
+        remote: Annotated[str, typer.Argument()],
+        vmid: Annotated[int, typer.Argument()],
+        target: Annotated[str, typer.Option("--target", help="Target node name.")],
+        online: Annotated[bool, typer.Option("--online")] = False,
+        output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+        json_output: Annotated[bool, typer.Option("--json")] = False,
+        yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+        markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
     ) -> None:
         """Migrate the guest within the same cluster."""
         params: dict[str, Any] = {"target": target}
@@ -136,16 +136,16 @@ def _register_guest_commands(group: typer.Typer, kind: str) -> None:
 
     @group.command("remote-migrate")
     def _remote_migrate(
-        remote: str = typer.Argument(...),
-        vmid: int = typer.Argument(...),
-        target_remote: str = typer.Option(..., "--target-remote"),
-        target_vmid: Optional[int] = typer.Option(None, "--target-vmid"),
-        target_node: Optional[str] = typer.Option(None, "--target-node"),
-        online: bool = typer.Option(False, "--online"),
-        output: Optional[str] = typer.Option(None, "--output", "-o"),
-        json_output: bool = typer.Option(False, "--json"),
-        yaml_output: bool = typer.Option(False, "--yaml"),
-        markdown_output: bool = typer.Option(False, "--markdown"),
+        remote: Annotated[str, typer.Argument()],
+        vmid: Annotated[int, typer.Argument()],
+        target_remote: Annotated[str, typer.Option("--target-remote")],
+        target_vmid: Annotated[Optional[int], typer.Option("--target-vmid")] = None,
+        target_node: Annotated[Optional[str], typer.Option("--target-node")] = None,
+        online: Annotated[bool, typer.Option("--online")] = False,
+        output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+        json_output: Annotated[bool, typer.Option("--json")] = False,
+        yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+        markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
     ) -> None:
         """Migrate the guest to another registered PDM cluster."""
         params: dict[str, Any] = {"target-remote": target_remote}
@@ -164,14 +164,14 @@ def _register_guest_commands(group: typer.Typer, kind: str) -> None:
 
     @group.command("rrddata")
     def _rrddata(
-        remote: str = typer.Argument(...),
-        vmid: int = typer.Argument(...),
-        timeframe: str = typer.Option("hour", "--timeframe"),
-        cf: Optional[str] = typer.Option(None, "--cf"),
-        output: Optional[str] = typer.Option(None, "--output", "-o"),
-        json_output: bool = typer.Option(False, "--json"),
-        yaml_output: bool = typer.Option(False, "--yaml"),
-        markdown_output: bool = typer.Option(False, "--markdown"),
+        remote: Annotated[str, typer.Argument()],
+        vmid: Annotated[int, typer.Argument()],
+        timeframe: Annotated[str, typer.Option("--timeframe")] = "hour",
+        cf: Annotated[Optional[str], typer.Option("--cf")] = None,
+        output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+        json_output: Annotated[bool, typer.Option("--json")] = False,
+        yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+        markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
     ) -> None:
         """Fetch RRD samples for the guest."""
         params: dict[str, Any] = {"timeframe": timeframe}
@@ -196,11 +196,11 @@ _register_guest_commands(pve_lxc_app, "lxc")
 
 @pve_node_app.command("list")
 def pve_node_list(
-    remote: str = typer.Argument(..., help="Remote id."),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument(help="Remote id.")],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List PVE nodes on a remote."""
     _run_request(
@@ -213,14 +213,14 @@ def pve_node_list(
 
 @pve_node_app.command("rrddata")
 def pve_node_rrddata(
-    remote: str = typer.Argument(...),
-    node: str = typer.Argument(...),
-    timeframe: str = typer.Option("hour", "--timeframe"),
-    cf: Optional[str] = typer.Option(None, "--cf"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument()],
+    node: Annotated[str, typer.Argument()],
+    timeframe: Annotated[str, typer.Option("--timeframe")] = "hour",
+    cf: Annotated[Optional[str], typer.Option("--cf")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Fetch RRD samples for a node."""
     params: dict[str, Any] = {"timeframe": timeframe}
@@ -236,12 +236,12 @@ def pve_node_rrddata(
 
 @pve_app.command("resources")
 def pve_resources(
-    remote: str = typer.Argument(...),
-    type: Optional[str] = typer.Option(None, "--type"),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument()],
+    type: Annotated[Optional[str], typer.Option("--type")] = None,
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Query resources on a PVE remote."""
     params: dict[str, Any] = {}
@@ -257,11 +257,11 @@ def pve_resources(
 
 @pve_app.command("tasks")
 def pve_tasks(
-    remote: str = typer.Argument(...),
-    output: Optional[str] = typer.Option(None, "--output", "-o"),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    remote: Annotated[str, typer.Argument()],
+    output: Annotated[Optional[str], typer.Option("--output", "-o")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List tasks on a PVE remote."""
     _run_request(

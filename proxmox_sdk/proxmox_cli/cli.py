@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Literal, Optional
+from typing import Annotated, Literal, Optional
 
 import typer
 
@@ -11,7 +11,7 @@ import typer
 from . import batch, commands, completion, config_commands, doc_commands, performance  # noqa: F401
 from .app import app, setup_logging
 from .exceptions import ProxmoxCLIError
-from .output import resolve_output_format
+from .output import publish_context_options, resolve_output_format
 
 logger = logging.getLogger(__name__)
 
@@ -21,85 +21,52 @@ cli = app
 @app.callback(invoke_without_command=True)
 def main(
     ctx: typer.Context,
-    version: Optional[bool] = typer.Option(
-        None,
-        "--version",
-        help="Show version and exit",
-    ),
-    verbose: bool = typer.Option(
-        False,
-        "--verbose",
-        "-v",
-        help="Enable verbose logging",
-    ),
-    quiet: bool = typer.Option(False, "--quiet", "-q", help="Suppress non-essential output"),
-    config: Optional[str] = typer.Option(
-        None,
-        "--config",
-        "-c",
-        help="Path to configuration file",
-    ),
-    backend: Optional[str] = typer.Option(
-        None,
-        "--backend",
-        "-b",
-        help="Backend to use (https, ssh_paramiko, openssh, local, mock)",
-    ),
-    host: Optional[str] = typer.Option(
-        None,
-        "--host",
-        "-H",
-        help="Proxmox host address",
-    ),
-    user: Optional[str] = typer.Option(
-        None,
-        "--user",
-        "-U",
-        help="Username or token name",
-    ),
-    password: Optional[str] = typer.Option(
-        None,
-        "--password",
-        "-P",
-        help="Password (insecure, prefer token)",
-    ),
-    token_value: Optional[str] = typer.Option(
-        None,
-        "--token-value",
-        help="API token value",
-    ),
-    port: Optional[int] = typer.Option(
-        None,
-        "--port",
-        help="API port (default: 8006)",
-    ),
-    service: Literal["PVE", "PMG", "PBS", "PDM"] = typer.Option(
-        "PVE",
-        "--service",
-        "-S",
-        help="Proxmox service type",
-    ),
-    output_format: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(
-        False,
-        "--json",
-        help="Shortcut for --output json",
-    ),
-    yaml_output: bool = typer.Option(
-        False,
-        "--yaml",
-        help="Shortcut for --output yaml",
-    ),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    version: Annotated[
+        Optional[bool], typer.Option("--version", help="Show version and exit")
+    ] = None,
+    verbose: Annotated[
+        bool, typer.Option("--verbose", "-v", help="Enable verbose logging")
+    ] = False,
+    quiet: Annotated[
+        bool, typer.Option("--quiet", "-q", help="Suppress non-essential output")
+    ] = False,
+    config: Annotated[
+        Optional[str], typer.Option("--config", "-c", help="Path to configuration file")
+    ] = None,
+    backend: Annotated[
+        Optional[str],
+        typer.Option(
+            "--backend", "-b", help="Backend to use (https, ssh_paramiko, openssh, local, mock)"
+        ),
+    ] = None,
+    host: Annotated[
+        Optional[str], typer.Option("--host", "-H", help="Proxmox host address")
+    ] = None,
+    user: Annotated[
+        Optional[str], typer.Option("--user", "-U", help="Username or token name")
+    ] = None,
+    password: Annotated[
+        Optional[str], typer.Option("--password", "-P", help="Password (insecure, prefer token)")
+    ] = None,
+    token_value: Annotated[
+        Optional[str], typer.Option("--token-value", help="API token value")
+    ] = None,
+    port: Annotated[Optional[int], typer.Option("--port", help="API port (default: 8006)")] = None,
+    service: Annotated[
+        Literal["PVE", "PMG", "PBS", "PDM"],
+        typer.Option("--service", "-S", help="Proxmox service type"),
+    ] = "PVE",
+    output_format: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Proxmox CLI - A pvesh-like command-line interface for Proxmox API."""
     setup_logging(verbose=verbose, quiet=quiet)
@@ -140,6 +107,7 @@ def main(
         markdown_output=markdown_output,
         fallback="human",
     )
+    publish_context_options(ctx)
 
 
 def cli_main() -> None:

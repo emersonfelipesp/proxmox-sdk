@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Optional
+from typing import Annotated, Optional
 
 import typer
 
@@ -15,36 +15,24 @@ logger = logging.getLogger(__name__)
 
 @app.command()
 def usage(
-    path: str = typer.Argument(..., help="API path to get usage for"),
-    command: Optional[str] = typer.Option(
-        None,
-        "--command",
-        help="HTTP method to inspect (GET, POST, PUT, DELETE)",
-    ),
-    returns: bool = typer.Option(
-        False,
-        "--returns",
-        help="Include return schema",
-    ),
-    verbose: bool = typer.Option(
-        False,
-        "-v",
-        "--verbose",
-        help="Verbose output",
-    ),
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    path: Annotated[str, typer.Argument(help="API path to get usage for")],
+    command: Annotated[
+        Optional[str],
+        typer.Option("--command", help="HTTP method to inspect (GET, POST, PUT, DELETE)"),
+    ] = None,
+    returns: Annotated[bool, typer.Option("--returns", help="Include return schema")] = False,
+    verbose: Annotated[bool, typer.Option("-v", "--verbose", help="Verbose output")] = False,
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Show API schema and usage information for an endpoint.
 

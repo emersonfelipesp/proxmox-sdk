@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import time
-from typing import Optional
+from typing import Annotated, Optional
 
 import typer
 
@@ -20,49 +20,35 @@ logger = logging.getLogger(__name__)
 @app.command()
 @cli_error_handler
 def get(
-    path: str = typer.Argument(..., help="API path to retrieve"),
-    columns: Optional[str] = typer.Option(
-        None,
-        "--columns",
-        "-c",
-        help="Comma-separated columns to display",
-    ),
-    limit: Optional[int] = typer.Option(
-        None,
-        "--limit",
-        "-l",
-        help="Maximum number of results to return",
-    ),
-    offset: Optional[int] = typer.Option(
-        None,
-        "--offset",
-        help="Number of results to skip (for pagination)",
-    ),
-    filter: Optional[str] = typer.Option(
-        None,
-        "--filter",
-        "-f",
-        help="Filter results (field=value or field~substring)",
-    ),
-    watch: Optional[int] = typer.Option(
-        None,
-        "--watch",
-        "-w",
-        help="Refresh every N seconds (Ctrl+C to stop)",
-    ),
-    output: Optional[str] = typer.Option(
-        None,
-        "--output",
-        "-o",
-        help="Output format (human, json, yaml, markdown, table, text, raw)",
-    ),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False,
-        "--markdown",
-        help="Shortcut for --output markdown",
-    ),
+    path: Annotated[str, typer.Argument(help="API path to retrieve")],
+    columns: Annotated[
+        Optional[str], typer.Option("--columns", "-c", help="Comma-separated columns to display")
+    ] = None,
+    limit: Annotated[
+        Optional[int], typer.Option("--limit", "-l", help="Maximum number of results to return")
+    ] = None,
+    offset: Annotated[
+        Optional[int], typer.Option("--offset", help="Number of results to skip (for pagination)")
+    ] = None,
+    filter: Annotated[
+        Optional[str],
+        typer.Option("--filter", "-f", help="Filter results (field=value or field~substring)"),
+    ] = None,
+    watch: Annotated[
+        Optional[int],
+        typer.Option("--watch", "-w", help="Refresh every N seconds (Ctrl+C to stop)"),
+    ] = None,
+    output: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output", "-o", help="Output format (human, json, yaml, markdown, table, text, raw)"
+        ),
+    ] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Retrieve resources from the Proxmox API.
 

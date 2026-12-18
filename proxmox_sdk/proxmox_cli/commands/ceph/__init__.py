@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Annotated, Optional
 
 import typer
 
@@ -32,12 +32,12 @@ app.add_typer(ceph_app, name="ceph")
 
 @ceph_app.command("status")
 def status(
-    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format."),
-    json_output: bool = typer.Option(False, "--json", help="Shortcut for --output json"),
-    yaml_output: bool = typer.Option(False, "--yaml", help="Shortcut for --output yaml"),
-    markdown_output: bool = typer.Option(
-        False, "--markdown", help="Shortcut for --output markdown"
-    ),
+    output: Annotated[Optional[str], typer.Option("--output", "-o", help="Output format.")] = None,
+    json_output: Annotated[bool, typer.Option("--json", help="Shortcut for --output json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml", help="Shortcut for --output yaml")] = False,
+    markdown_output: Annotated[
+        bool, typer.Option("--markdown", help="Shortcut for --output markdown")
+    ] = False,
 ) -> None:
     """Show Ceph cluster-wide health and status."""
     _run_get(
@@ -52,10 +52,10 @@ def status(
 
 @ceph_app.command("metadata")
 def metadata(
-    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format."),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    output: Annotated[Optional[str], typer.Option("--output", "-o", help="Output format.")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Show Ceph cluster metadata (versions, daemons summary)."""
     _run_get(
@@ -70,10 +70,10 @@ def metadata(
 
 @ceph_app.command("flags")
 def flags(
-    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format."),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    output: Annotated[Optional[str], typer.Option("--output", "-o", help="Output format.")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List Ceph cluster-wide flags."""
     _run_get(
@@ -88,11 +88,11 @@ def flags(
 
 @ceph_app.command("flag")
 def flag(
-    name: str = typer.Argument(..., help="Flag name (e.g. noout, nodown, pause)."),
-    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format."),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    name: Annotated[str, typer.Argument(help="Flag name (e.g. noout, nodown, pause).")],
+    output: Annotated[Optional[str], typer.Option("--output", "-o", help="Output format.")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Show a single Ceph flag by name."""
     _run_get(
@@ -119,15 +119,13 @@ register_osd_tail(ceph_app)
 @cli_error_handler
 def tui(
     ctx: typer.Context,
-    mode: Optional[str] = typer.Argument(
-        None, help="Optional mode. Use 'mock' to run against the in-memory mock backend."
-    ),
-    path: str = typer.Option(
-        "/cluster/ceph/status",
-        "--path",
-        "-p",
-        help="Initial API path to load (must be a Ceph path).",
-    ),
+    mode: Annotated[
+        Optional[str],
+        typer.Argument(help="Optional mode. Use 'mock' to run against the in-memory mock backend."),
+    ] = None,
+    path: Annotated[
+        str, typer.Option("--path", "-p", help="Initial API path to load (must be a Ceph path).")
+    ] = "/cluster/ceph/status",
 ) -> None:
     """Launch the Proxmox TUI rooted on Ceph paths."""
     bridge: ProxmoxSDKBridge | None = None

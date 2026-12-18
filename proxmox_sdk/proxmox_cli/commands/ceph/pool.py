@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Annotated, Optional
 
 import typer
 
@@ -10,11 +10,11 @@ from ._common import _run_get
 
 
 def pools(
-    node: str = typer.Argument(..., help="Proxmox node name."),
-    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format."),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    node: Annotated[str, typer.Argument(help="Proxmox node name.")],
+    output: Annotated[Optional[str], typer.Option("--output", "-o", help="Output format.")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """List Ceph pools on a node."""
     _run_get(
@@ -28,12 +28,12 @@ def pools(
 
 
 def pool(
-    node: str = typer.Argument(..., help="Proxmox node name."),
-    name: str = typer.Argument(..., help="Pool name."),
-    output: Optional[str] = typer.Option(None, "--output", "-o", help="Output format."),
-    json_output: bool = typer.Option(False, "--json"),
-    yaml_output: bool = typer.Option(False, "--yaml"),
-    markdown_output: bool = typer.Option(False, "--markdown"),
+    node: Annotated[str, typer.Argument(help="Proxmox node name.")],
+    name: Annotated[str, typer.Argument(help="Pool name.")],
+    output: Annotated[Optional[str], typer.Option("--output", "-o", help="Output format.")] = None,
+    json_output: Annotated[bool, typer.Option("--json")] = False,
+    yaml_output: Annotated[bool, typer.Option("--yaml")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown")] = False,
 ) -> None:
     """Show a single Ceph pool on a node."""
     _run_get(
