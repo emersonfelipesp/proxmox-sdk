@@ -88,7 +88,7 @@ FROM raw AS nginx
 USER root
 
 RUN apk add --no-cache \
-    nginx=1.30.8-r1 \
+    nginx=1.30.9-r0 \
     supervisor=4.3.0-r1 \
     ca-certificates=20261020-r0 \
     nss-tools=3.133-r0 \
