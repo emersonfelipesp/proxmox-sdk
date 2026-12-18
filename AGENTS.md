@@ -11,7 +11,7 @@ Submodule layout and cross-repo links: `/root/personal-context/claude-reference/
 
 ## Overview
 
-Package version: `0.0.17rc2`. Python requirement: `>=3.14`.
+Package version: `0.0.17rc3`. Python requirement: `>=3.14`.
 
 Generated inventories are authoritative: PVE `9.3` and `latest` each contain
 481 paths / 716 operations; retained PVE `9.2` contains 444 paths / 675
@@ -35,6 +35,12 @@ release statements as historical records when these current inventories move.
   The FastAPI range is a compatible range, not an exact pin, so downstream
   services (proxbox-api) can resolve their own FastAPI patch release. Typer
   0.29 has no `[all]` extra; `rich` is a direct dependency.
+- **OpenTelemetry bound.** Core dependencies declare `opentelemetry-api`,
+  `opentelemetry-sdk`, and `opentelemetry-exporter-otlp-proto-http` as
+  `>=1.45.0,<1.46`. OpenTelemetry 1.46 renamed the private logs modules that
+  FastAPI 0.168 and `server_telemetry.py` import, so an unbounded fresh install
+  failed at `import proxmox_sdk.main`. `tests/test_opentelemetry_bounds.py`
+  ties the bound to that import; relax both together.
 - **`Annotated` parameters.** Every Typer `Option`/`Argument` and every FastAPI
   `Query`/`Path`/`Body`/`Depends` marker lives inside `Annotated[...]`; the
   Python default is the CLI or HTTP default, and a parameter without a default

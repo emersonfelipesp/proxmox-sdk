@@ -18,7 +18,7 @@ proxmox_sdk = [
 
 [project]
 name = "proxmox-sdk"
-version = "0.0.17rc2"
+version = "0.0.17rc3"
 description = "pvesh-like CLI for Proxmox API with multi-backend support, performance profiling, and advanced configuration management"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -28,6 +28,11 @@ dependencies = [
     "pyyaml>=6.0",
     "aiohttp>=3.14.0",
     "slowapi>=0.1.9",
+    # FastAPI [standard] pulls OpenTelemetry. 1.46 renamed the private logs
+    # modules that FastAPI 0.168 and server_telemetry import, so stay below it.
+    "opentelemetry-api>=1.45.0,<1.46",
+    "opentelemetry-sdk>=1.45.0,<1.46",
+    "opentelemetry-exporter-otlp-proto-http>=1.45.0,<1.46",
 ]
 
 [project.optional-dependencies]
@@ -44,9 +49,9 @@ cli = [
     "pyyaml>=6.0",
 ]
 otel = [
-    "opentelemetry-api",
-    "opentelemetry-sdk",
-    "opentelemetry-exporter-otlp-proto-http",
+    "opentelemetry-api>=1.45.0,<1.46",
+    "opentelemetry-sdk>=1.45.0,<1.46",
+    "opentelemetry-exporter-otlp-proto-http>=1.45.0,<1.46",
 ]
 all = [
     "paramiko>=5.0.0",
@@ -55,9 +60,9 @@ all = [
     "rich>=13.0.0",
     "textual>=0.79.1",
     "pyyaml>=6.0",
-    "opentelemetry-api",
-    "opentelemetry-sdk",
-    "opentelemetry-exporter-otlp-proto-http",
+    "opentelemetry-api>=1.45.0,<1.46",
+    "opentelemetry-sdk>=1.45.0,<1.46",
+    "opentelemetry-exporter-otlp-proto-http>=1.45.0,<1.46",
 ]
 test = [
     "httpx>=0.28.1",

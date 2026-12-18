@@ -1534,11 +1534,14 @@ wheels = [
 
 [[package]]
 name = "proxmox-sdk"
-version = "0.0.17rc2"
+version = "0.0.17rc3"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
     { name = "fastapi", extra = ["standard"] },
+    { name = "opentelemetry-api" },
+    { name = "opentelemetry-exporter-otlp-proto-http" },
+    { name = "opentelemetry-sdk" },
     { name = "pydantic" },
     { name = "pyyaml" },
     { name = "slowapi" },
@@ -1632,12 +1635,15 @@ requires-dist = [
     { name = "mkdocs-material", marker = "extra == 'docs'", specifier = ">=9.7.7" },
     { name = "openssh-wrapper", marker = "extra == 'all'", specifier = ">=0.4" },
     { name = "openssh-wrapper", marker = "extra == 'ssh'", specifier = ">=0.4" },
-    { name = "opentelemetry-api", marker = "extra == 'all'" },
-    { name = "opentelemetry-api", marker = "extra == 'otel'" },
-    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'all'" },
-    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'otel'" },
-    { name = "opentelemetry-sdk", marker = "extra == 'all'" },
-    { name = "opentelemetry-sdk", marker = "extra == 'otel'" },
+    { name = "opentelemetry-api", specifier = ">=1.45.0,<1.46" },
+    { name = "opentelemetry-api", marker = "extra == 'all'", specifier = ">=1.45.0,<1.46" },
+    { name = "opentelemetry-api", marker = "extra == 'otel'", specifier = ">=1.45.0,<1.46" },
+    { name = "opentelemetry-exporter-otlp-proto-http", specifier = ">=1.45.0,<1.46" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'all'", specifier = ">=1.45.0,<1.46" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'otel'", specifier = ">=1.45.0,<1.46" },
+    { name = "opentelemetry-sdk", specifier = ">=1.45.0,<1.46" },
+    { name = "opentelemetry-sdk", marker = "extra == 'all'", specifier = ">=1.45.0,<1.46" },
+    { name = "opentelemetry-sdk", marker = "extra == 'otel'", specifier = ">=1.45.0,<1.46" },
     { name = "paramiko", marker = "extra == 'all'", specifier = ">=5.0.0" },
     { name = "paramiko", marker = "extra == 'ssh'", specifier = ">=5.0.0" },
     { name = "playwright", marker = "extra == 'playwright'", specifier = ">=1.58.0" },
