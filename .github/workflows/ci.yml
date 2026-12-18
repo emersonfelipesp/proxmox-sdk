@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -57,7 +57,7 @@ jobs:
         run: uv run --locked ty check proxmox_sdk tests --output-format concise
 
   syntax:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -86,7 +86,7 @@ jobs:
 
   package:
     name: Build and verify wheel
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -159,7 +159,7 @@ jobs:
 
   docs:
     name: Read-only documentation validation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout repository
@@ -212,7 +212,7 @@ jobs:
     name: Complete CI
     if: ${{ always() }}
     needs: [lint, syntax, package, test, docs, docker-images]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Require complete quality and the expected publication disposition

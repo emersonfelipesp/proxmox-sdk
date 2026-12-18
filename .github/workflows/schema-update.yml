@@ -23,7 +23,7 @@ permissions:
 jobs:
   detect-version:
     name: Detect upstream Proxmox API version
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     outputs:
       version_tag: ${{ steps.detect.outputs.version_tag }}
@@ -196,7 +196,7 @@ jobs:
   open-pr:
     name: Open schema update PR
     needs: [detect-version, regenerate-schema]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write

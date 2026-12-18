@@ -24,7 +24,7 @@ env:
 jobs:
   prepare-release:
     name: validate context + reproducible artifacts
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
       is_final: ${{ steps.meta.outputs.is_final }}
@@ -205,7 +205,7 @@ jobs:
   preflight-testpypi:
     name: TestPyPI metadata preflight
     needs: prepare-release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       upload_required: ${{ steps.state.outputs.upload_required }}
@@ -240,7 +240,7 @@ jobs:
     name: publish artifact-only payload to TestPyPI
     if: needs.preflight-testpypi.outputs.upload_required == 'true'
     needs: [prepare-release, preflight-testpypi]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: testpypi
     steps:
@@ -266,7 +266,7 @@ jobs:
       needs.preflight-testpypi.result == 'success' &&
       (needs.publish-testpypi.result == 'success' || needs.publish-testpypi.result == 'skipped')
     needs: [prepare-release, preflight-testpypi, publish-testpypi]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -361,7 +361,7 @@ jobs:
     name: PyPI metadata preflight
     if: needs.prepare-release.outputs.is_final == 'true'
     needs: [prepare-release, validate-testpypi]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       upload_required: ${{ steps.state.outputs.upload_required }}
@@ -396,7 +396,7 @@ jobs:
     name: publish artifact-only payload to PyPI
     if: needs.preflight-pypi.outputs.upload_required == 'true'
     needs: [prepare-release, preflight-pypi]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: pypi
     steps:
@@ -421,7 +421,7 @@ jobs:
       needs.preflight-pypi.result == 'success' &&
       (needs.publish-pypi.result == 'success' || needs.publish-pypi.result == 'skipped')
     needs: [prepare-release, preflight-pypi, publish-pypi]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
       wheel_filename: ${{ steps.pypi.outputs.wheel_filename }}
@@ -506,7 +506,7 @@ jobs:
     name: build + smoke service ${{ matrix.service }} / ${{ matrix.arch }}
     if: needs.prepare-release.outputs.is_final == 'true'
     needs: [prepare-release, verify-pypi-artifacts]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -610,7 +610,7 @@ jobs:
     name: stage tested service manifests
     if: needs.prepare-release.outputs.is_final == 'true'
     needs: [prepare-release, verify-pypi-artifacts, build-service-images]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     environment: dockerhub-candidate
     outputs:
@@ -755,7 +755,7 @@ jobs:
     name: smoke staged service ${{ matrix.service }} / ${{ matrix.arch }}
     if: needs.prepare-release.outputs.is_final == 'true'
     needs: [prepare-release, stage-service-images]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -818,7 +818,7 @@ jobs:
       - publish-docker
       - stage-service-images
       - smoke-service-candidates
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
       group: proxmox-sdk-stable-docker-promotion

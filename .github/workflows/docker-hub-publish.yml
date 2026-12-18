@@ -57,7 +57,7 @@ env:
 jobs:
   resolve-publish-source:
     name: resolve immutable source and trusted mode
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       sha: ${{ steps.source.outputs.sha }}
@@ -174,7 +174,7 @@ jobs:
   source-quality:
     name: locked source quality gate
     needs: resolve-publish-source
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Checkout immutable source
@@ -208,7 +208,7 @@ jobs:
   build-image:
     name: build + smoke ${{ matrix.variant }} / ${{ matrix.arch }}
     needs: [resolve-publish-source, source-quality]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
       fail-fast: false
@@ -305,7 +305,7 @@ jobs:
     name: stage tested candidate manifests
     if: needs.resolve-publish-source.outputs.requested_mode != 'build-and-test-only'
     needs: [resolve-publish-source, build-image]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     environment: dockerhub-candidate
     outputs:
@@ -438,7 +438,7 @@ jobs:
     name: smoke staged ${{ matrix.variant }} / ${{ matrix.arch }}
     if: needs.resolve-publish-source.outputs.requested_mode != 'build-and-test-only'
     needs: [resolve-publish-source, stage-images]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -491,7 +491,7 @@ jobs:
     name: promote tested development manifests
     if: needs.resolve-publish-source.outputs.requested_mode == 'publish'
     needs: [resolve-publish-source, stage-images, smoke-candidates]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: dockerhub-development
     steps:

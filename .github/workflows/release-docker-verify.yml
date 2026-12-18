@@ -28,7 +28,7 @@ jobs:
        github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'release') ||
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       is_final: ${{ steps.release.outputs.is_final }}
@@ -138,7 +138,7 @@ jobs:
     name: ${{ matrix.identity }} / ${{ matrix.arch }}
     if: needs.release-context.outputs.is_final == 'true'
     needs: release-context
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false

@@ -67,8 +67,8 @@ def test_only_the_public_browser_matrix_moves_to_a_supported_host() -> None:
         "9.1.11",
     ]
     assert jobs["test"]["strategy"]["fail-fast"] == "false"
-    assert jobs["lint"]["runs-on"] == "ubuntu-latest"
-    assert jobs["syntax"]["runs-on"] == "ubuntu-latest"
+    assert jobs["lint"]["runs-on"] == "ubuntu-24.04"
+    assert jobs["syntax"]["runs-on"] == "ubuntu-24.04"
 
 
 def test_locked_real_browser_is_required_before_the_unchanged_complete_command() -> None:
